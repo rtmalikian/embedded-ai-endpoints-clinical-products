@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series — Malikian (2026)</title>
+<meta name="description" content="Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series. Background. Eight open-source clinical AI products shipped in twelve days in October 2026, built by one builder. Each product ships its own embedded OpenAI-compatible gateway, the sam">
+<meta name="citation_title" content="Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series">
+<meta name="citation_author" content="Raphael Malikian">
+<meta name="citation_publication_date" content="2026/12/23">
+<meta name="citation_doi" content="10.5281/zenodo.25577801">
+<meta name="citation_keywords" content="clinical AI; embedded AI gateway; OpenAI-compatible endpoints; open-source software; discharge instructions; teach-back; health literacy; proof of concept">
+<meta name="citation_pdf_url" content="https://github.com/rtmalikian/embedded-ai-endpoints-clinical-products/raw/main/week7-embedded-ai-endpoints.pdf">
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; margin: 0; color: #1a1a1a; background: #fff; line-height: 1.6; }
+  .topbar { background: #0d2137; color: #fff; font-family: Helvetica, Arial, sans-serif; padding: 10px 20px; font-size: 0.9rem; display: flex; justify-content: space-between; }
+  .topbar a { color: #7fd1ff; text-decoration: none; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 60px; display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 34px; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+  .badges { font-family: Helvetica, Arial, sans-serif; font-size: 0.8rem; margin-bottom: 10px; }
+  .badges span { background: #eef3f8; border: 1px solid #c8d6e3; border-radius: 3px; padding: 2px 8px; margin-right: 6px; }
+  h1 { font-size: 1.7rem; line-height: 1.3; margin: 6px 0 12px; }
+  .authors { font-family: Helvetica, Arial, sans-serif; font-size: 1rem; }
+  .affil, .meta { font-family: Helvetica, Arial, sans-serif; color: #444; font-size: 0.9rem; }
+  article h2 { font-size: 1.25rem; border-bottom: 2px solid #0d2137; padding-bottom: 4px; margin-top: 32px; }
+  article h3 { font-size: 1.08rem; margin-top: 24px; }
+  article table { border-collapse: collapse; font-size: 0.82rem; font-family: Helvetica, Arial, sans-serif; display: block; overflow-x: auto; }
+  article th, article td { border: 1px solid #bbb; padding: 4px 7px; text-align: left; }
+  article figure { margin: 20px 0; } article img { max-width: 100%; }
+  article figcaption { font-size: 0.88rem; color: #333; font-family: Helvetica, Arial, sans-serif; }
+  aside { font-family: Helvetica, Arial, sans-serif; font-size: 0.9rem; }
+  .box { border: 1px solid #d0d7de; border-radius: 6px; padding: 14px 16px; margin-bottom: 18px; background: #fbfcfd; }
+  .box h3 { margin: 0 0 10px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.04em; color: #0d2137; }
+  .dl a { display: block; padding: 7px 10px; margin-bottom: 6px; background: #0d2137; color: #fff; text-decoration: none; border-radius: 4px; text-align: center; font-weight: 600; }
+  .dl a.alt { background: #fff; color: #0d2137; border: 1px solid #0d2137; }
+  pre { background: #f0f0f0; padding: 9px; font-size: 0.72rem; overflow-x: auto; white-space: pre-wrap; }
+  button.copy { background: #d73a49; color: #fff; border: 0; border-radius: 4px; padding: 5px 12px; cursor: pointer; font-weight: 600; }
+  .cite { font-size: 0.85rem; }
+  footer { font-family: Helvetica, Arial, sans-serif; color: #57606a; font-size: 0.85rem; max-width: 1180px; margin: 0 auto; padding: 0 18px 40px; }
+</style>
+</head>
+<body>
+<div class="topbar"><span><strong>Malikian Research</strong> — Weekly Research Publication Series</span><span><a href="https://github.com/rtmalikian/embedded-ai-endpoints-clinical-products">GitHub repository</a> · <a href="https://zenodo.org/records/25577801">Zenodo record</a></span></div>
+<div class="wrap">
+<main>
+  <div class="badges"><span>Original Article</span><span>Open Access</span><span>Version 1</span><span>Preprint</span></div>
+  <h1>Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series</h1>
+  <p class="authors"><strong>Raphael Malikian</strong> — <a href="mailto:rtmalikian@gmail.com">rtmalikian@gmail.com</a> · ORCID <a href="https://orcid.org/0009-0008-4326-4205">0009-0008-4326-4205</a></p>
+  <p class="affil">Independent Researcher, Palmdale, CA, USA</p>
+  <p class="meta">Published 23 December 2026 (Version 1) · DOI: <a href="https://doi.org/10.5281/zenodo.25577801">10.5281/zenodo.25577801</a> · All-versions DOI: <a href="https://doi.org/10.5281/zenodo.25577800">10.5281/zenodo.25577800</a> · Licence: CC BY 4.0</p>
+  <article>
+<h2>Abstract</h2>
+<p><strong>Background.</strong> Eight open-source clinical AI products shipped in twelve days in October 2026, built by one builder. Each product ships its own embedded OpenAI-compatible gateway, the same gateway design in all eight products. No product has been tested with real patients, and none is ready for a patient to rely on.</p>
+<p><strong>Methods.</strong> GitHub record at extraction on 25 November 2026: repository metadata, issues, and README text fetched live for all eight products, with ship-record counts for the two products stating no live test count. Test counts and eval results are reported with denominators and Wilson 95 percent intervals where stated, over the fixture sets.</p>
+<p><strong>Results.</strong> The eight products shipped 19 to 30 October 2026. Their test suites totalled 341 tests at ship and 394 in the live record at extraction, 53 added by Prior-Auth Co-Pilot v0.2 after ship. All eight ship the three core gateway endpoints. By shipped input: text (2 products: Discharge Decoded and Prior-Auth Co-Pilot), photo (2 products: WoundDelta and PillTray), landmark JSON (2 products: Pose-Not-Pixels and FaceFlag), and voice products that accept no audio (2 products: Callback Checklist and MyVoice Lexicon). Every eval result is synthetic-fixture only. Reception is near zero: 1 star, 0 forks, 44 open issues, all the author's own: 42 roadmap items (Section 2.2 rule) and 2 post-launch non-roadmap items.</p>
+<p><strong>Conclusions.</strong> The record describes a repeatable build template: one gateway across the eight products, three safety patterns repeating across the series as the READMEs describe them, and one schema across tiers in five of six tiered READMEs, checked only on synthetic fixtures. Whether the pattern is reusable beyond this builder's eight instantiations is a hypothesis, not a finding, awaiting the real-patient validation study in Table 7.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Discharge papers fail patients in a way that is easy to measure. In structured interviews with 140 adult emergency department patients or caregivers, Engel and colleagues found comprehension was not demonstrated in at least one of four domains in 78% of cases, and in two or more domains in 51%, while patients recognised a comprehension difficulty only 20% of the time they had a comprehension difficulty [1]. The failure sits with the instructions and the discharge process, not with the patient: the papers were written too hard, handed over at discharge, and rarely checked. The failure has consequences: in the Re-Engineered Discharge randomised trial of 749 hospitalised adults, the intervention group had a combined rate of emergency visits and hospitalisations of 0.314 visits per person per month against 0.451 in the control group, an incidence rate ratio of 0.695, about 30% lower [2]. Readability is part of the cause. In 388 discharge instructions from a public safety-net hospital, the mean Flesch-Kincaid grade level was 9.1, and only 11.3% were written below the seventh-grade level, against a recommended sixth-grade level for patient-facing materials [3]. Low health literacy tracks with more hospitalisations, greater emergency care use, poorer ability to take medications as directed, and poorer ability to interpret labels and health messages [4].</p>
+<p>Teach-back is the intervention the evidence points to for this failure. A systematic review of 12 studies found positive effects on disease-specific knowledge, adherence, self-efficacy, and inhaler technique, with five studies finding reduced readmission or hospitalisation, though effects were not always statistically significant [5]. In the emergency department itself, a randomised controlled study in patients with limited health literacy found teach-back improved comprehension of post-ED medication, self-care, and follow-up instructions [6]. The method is labour intensive, which is why it rarely happens in practice. That gap, a supported intervention too costly to deliver by hand, is the shape of problem this product series was built to attack.</p>
+<p>The same shape recurs across the series. Post-discharge contact sounds like it should help, and a 2025 systematic review and meta-analysis of synchronous post-discharge contacts within 7 days of discharge (7 randomised trials, 7,075 patients) found no association with reduced 30-day readmission (risk difference 0.00, 95% CI -0.02 to 0.02) [7]. The product built for that space therefore frames itself only as a triage and escalation safety net, never as a readmission intervention. Prior authorisation is the provider-side version of the same story: in the 2025 American Medical Association survey of 1,000 practising physicians (fielded December 2025; released 2026-05-13), respondents completed an average of 40 prior authorisations per week, consuming an average of 13 hours of physician and staff time, with 94% saying it contributes to burnout and 95% saying it delays access to necessary care [8]. Wound care has a measurement version: a ruler length-times-width calculation overestimated wound area by an average of 41% in a 10-wound comparison against digital planimetry [9], and a systematic review reports a second small study at 29–43% overestimation [10]. Dysarthric speech has a recognition version: personalised speech models reached a median word error rate of 4.6% overall, but 13% for the severe group, after a median of 1,530 training utterances per speaker [11]. Falls assessment has a threshold version: at a Timed Up and Go cut-point of 13.5 seconds (scores of 13.5 seconds or more, the threshold used to identify individuals at higher risk of falling), pooled sensitivity for predicting falls was 0.32 [12], and a systematic review of 53 studies with 12,832 participants concluded that no cut-point can be recommended [13]. Facial droop has a triage version: acute unilateral facial weakness involving the forehead points toward Bell palsy, while forehead sparing should prompt consideration of an upper motor neuron cause, presented as a pointer to consider rather than a validated rule [14]. An erratum to that review corrects the House-Brackman scale grades V and VI on page 416. It does not affect the forehead pointer cited here [14]. This paragraph summarises general literature for context. It is not guidance for any individual reader.</p>
+<p>Each of these problems has a published evidence base that names the failure and, in most cases, the intervention that would fix it. The series' bet was to name the measurable failure, ship the mechanism aimed at it, and check it with an eval harness designed to fail the build when the product gets worse, not yet shown to fail a build.</p>
+<p>The mechanism is the same in all eight products, and it is the subject of this paper. Each product ships its own embedded OpenAI-compatible inference gateway, exposing <code>/v1/chat/completions</code>, <code>/v1/embeddings</code>, and <code>/v1/models</code>, and every AI feature in the product calls the gateway, never an outside API directly. The backend is pluggable: a deterministic stub for tests and demos, a local model for self-hosting where patient documents never leave the building, or any OpenAI-compatible upstream. Two exceptions qualify that sentence for the whole series: Callback Checklist offers no local-model backend, so its only non-stub option sends data upstream, and MyVoice Lexicon's local backend covers the chat and embedding slots only, with its audio endpoints stub-only in v0.1.0. The gateway is not a chatbot bolted onto a form. It is the platform the product is built on. The readability target in Discharge Decoded is a case in point: every care plan is scored with Flesch-Kincaid [15][16] and rewritten through the gateway until it reads at grade 6 or below, with the score shipped in the API response. The architecture pattern itself is not new: microservice and API patterns have been evaluated for eHealth platforms in the cloud [17], and microservice blueprints exist for clinical guideline processing tools [18]. What is new here is the claim that the pattern can be the product's core, repeated across eight clinical problems by one builder, with the same safety gates and the same eval discipline in each. Open-source clinical software was already plentiful by 2019: a systematic review published that year counted 14,971 clinical-related GitHub repositories created during the ten years before the review, of which 12,919 were open-source clinical software, with an average annual growth rate of 55% over that window [19]. The series does not claim to have invented open-source clinical software. It claims a repeatable way to build it so that the AI part is inspectable, swappable, and testable.</p>
+<p>Large language models can already generate discharge instructions: in a 2025 comparative study, detailed task-specific instructions raised BERTScore from 78.92% to 87.05% and BLEU-4 from 0.81% to 21.24% against generic instructions [20]. Generation is not the hard part. The hard parts are verification, readability, and knowing whether the patient understood. The automated form of teach-back has no tested equivalent in the literature this paper cites; the series automates an intervention the literature supports in its human form.</p>
+<h3>1.1 Purpose of the paper</h3>
+<p>Papers in this series divide one contributor's record by domain. Earlier papers covered clinical natural language processing, medical imaging, vector databases and retrieval, FHIR and clinical data infrastructure, LLM tooling and agent infrastructure, synthetic patients, a smoking-cessation app, and federated learning. This paper is the Week 7 item in the queue: embedded AI endpoints as a descriptive build record. Its empirical base is the weekly clinical AI product launches series, eight products shipped 19 to 30 October 2026, with Discharge Decoded, the first product, as the worked example. Discharge Decoded is the one product with no EVIDENCE.md, so a reader who wants the tier of a Discharge Decoded number should use the live README thresholds instead. The paper states the size of that base at once, because the size limits what it can claim. Eight products cannot show that an architecture is right. They can show, in concrete code and public record, what one builder did when he repeated the same architecture eight times in twelve days, and they can put numbers on how much of that work anyone has noticed.</p>
+<p>The paper asks three questions.</p>
+<p><strong>RQ1.</strong> What did the eight products ship, in concrete features and code, and how consistent is the documented design of the embedded gateway across them?</p>
+<p><strong>RQ2.</strong> What do the eval harnesses show, and what do they not show, given that every result is synthetic-fixture only?</p>
+<p><strong>RQ3.</strong> What has happened to the products since they shipped, in the public record: who has found them, used them, or asked for anything?</p>
+<p><strong>Author reflection.</strong> I ran a direct primary care clinic with no IT department. The server was a box in a back room and the person who fixed it was me. When I build a clinical AI product, I build it the way I would want to receive it in that clinic: it runs on my own machine, no patient document leaves the building unless I say so, and it tells me plainly what it cannot do. The gateway is the mechanism for that. One setting swaps the backend, except where a product ships no local backend. The stub runs the demo and the tests. The local model keeps the documents at home. The eval harness is the part I am proudest of and the part I trust least: it shows the code does what it says on fixtures I wrote myself, and it shows nothing about a real patient. That is the honest limit of this whole series, and this paper keeps it in view throughout. The clinic framing here describes design intent. It does not mean a small clinic can run these products as they stand; Section 5.2 says who can run them.</p>
+<h2>2. Methods</h2>
+<h3>2.1 Data source and extraction</h3>
+<p>Data came from the GitHub REST API on 25 November 2026, through the rate-limited wrapper <code>gh-api-throttled</code>, with calls run one at a time. Two searches ran first. The author search, query <code>author:rtmalikian type:pr</code>, returned a total count of 256 pull requests. All 256 were fetched across three pages of 100, 100, and 56 items. The eight product repositories were then fetched in full through the repository API, which gives creation and last-push dates, stars, forks, open-issue counts, language, and description. The issue list for each repository came from the issues API with state set to all, which gives the title, number, state, and author of every issue. The README text for each repository came from the contents API, decoded from base64, so the test counts, eval results, endpoint lists, and disclaimer wording in this paper are the live README text as of 25 November 2026, not the text as shipped. One further contents call checked whether Discharge Decoded carries an EVIDENCE.md file; the API returned 404, which is the evidence that it does not. The same contents check was run for the other seven products, and all seven EVIDENCE.md files exist; the API responses and the decoded files are deposited in evidence/.</p>
+<p>The snapshot is deposited with this paper as raw API JSON: <code>search_all_count.json</code>, <code>search_all_p1.json</code>, <code>search_all_p2.json</code>, <code>search_all_p3.json</code>, <code>repo_&lt;slug&gt;.json</code>, <code>issues_&lt;slug&gt;.json</code>, and <code>readme_&lt;slug&gt;.json</code> for all eight products, each with a matching <code>.err</code> file beside it. All <code>.err</code> files are 0 bytes except <code>evidence_dd.err</code>, which is 138 bytes and records the expected 404 for the Discharge Decoded EVIDENCE.md check. The file <code>search_all_count.json</code> holds the search total count of 256 and one full pull-request item, because the count-check call returns a search response with its first item attached; it is a count check that carries one item, not a bare count. The flat dataset is <code>week7_product_dataset.csv</code> (dataset version 2, 25 November 2026; SHA-256 checksum in the Declarations and in the companion file <code>week7_product_dataset_README.md</code>). The deposited set also contains <code>extraction-summary.md</code>, which tabulates the same counts as this paper, and <code>make_figures.py</code>, which builds Figures 1 to 3 from the CSV and the search JSON, with assertions that recompute the outcome counts from the raw snapshots. The script asserts the live test counts against the decoded README text for the six products whose counts come from the live README, and the at-ship total of 341 and the live total of 394 against the dataset.</p>
+<p>Test counts need one careful note, because two products do not state a test count in their live README. Discharge Decoded states 35 tests in the build record dated at ship, 19 October 2026, and MyVoice Lexicon states 40 tests in the build record dated at ship, 30 October 2026. Both figures were re-verified for this paper by counting test functions in the local build trees. Discharge Decoded has 34 test functions, one parametrised over two fixtures, giving 35 pytest items. MyVoice Lexicon has 38 test functions, two parametrised over two tiers each, giving 40 pytest items. The ship-record figures are the pytest item counts, and the paper uses them as such. The pytest collection listings are deposited as <code>evidence/pytest_collect_discharge-decoded.txt</code> and <code>evidence/pytest_collect_myvoice-lexicon.txt</code>. The other six counts are as stated in each live README: prior-auth-copilot 104, wound-delta 43, pill-tray 30, pose-not-pixels 54, faceflag 44, callback-checklist 44. Prior-Auth Co-Pilot shipped v0.1 with 51 tests; the 51 figure rests only on the agent note of 21 October 2026, deposited as <code>evidence/agent_notes_2026-10-21_prior-auth-ship.md</code>, and the 104 figure is the live README count at extraction on 25 November 2026 (v0.2). No v0.2 release date is stated in the deposited README, so the extraction date is given with the 104 figure instead.</p>
+<h3>2.2 Coding and counting</h3>
+<p>Products were coded by modality from their function: text (discharge papers, prior authorisation letters), vision (wound photos, pill-tray photos, face selfies), video (pose landmarks from walking video), and voice (telephone callback, dysarthric speech). That coding describes intended function, not shipped input. By shipped input the split is different: text (2 products: Discharge Decoded and Prior-Auth Co-Pilot), photo (2 products: WoundDelta and PillTray), landmark JSON (2 products: Pose-Not-Pixels and FaceFlag), and voice products that accept no audio (2 products: Callback Checklist and MyVoice Lexicon). Table 2 carries both codings. A repository counts as a product in this series when it was shipped under the weekly clinical AI product launches series between 19 and 30 October 2026, is a net-new repository under <code>rtmalikian</code>, and ships the embedded gateway. Eight repositories meet that rule.</p>
+<p>Ship dates are first public push dates in Pacific Time. Three ship dates precede the repository creation date in the API JSON, and the timezone reconciles them: Prior-Auth Co-Pilot is listed shipped 21 October 2026 but repo_created is 2026-10-22T04:12:35Z, which is 21:12 PDT on 21 October; WoundDelta and PillTray are listed shipped 23 October but created 2026-10-24T05:22:27Z and 05:43:13Z, which are evening PDT on 23 October.</p>
+<p>A test counts as passing when the product's own record states it as passing at ship or in the live README. The paper does not re-run any test suite, and it says so where the count appears. An eval result counts as stated when it appears in the live README or, for the two ship-record products, in the dated build record. Every eval result in this paper is synthetic-fixture only, which the paper labels Tier 4 in the series' own evidence tiers. The series tiers are: Tier 1, systematic review, meta-analysis, guideline, or authoritative compendium; Tier 2, randomised trial, large cohort, or validated real-patient measurement study; Tier 3, small observational study or pilot; Tier 4, vendor or press claim, or synthetic result, labelled as such. A synthetic fixture is Tier 4 because it is at least labelled as one. No eval result in this paper is a measurement on real patients, real photos, real audio, or real clinical documents.</p>
+<p>An issue counts as a roadmap issue when its title begins with "Roadmap" or its body states a future work item filed at the product's launch. 42 of the 44 open issues meet that description on reading. Only 7 of the 44 issue titles begin with "Roadmap": 1 for Discharge Decoded and 6 for Prior-Auth Co-Pilot. A further 35 qualify under the body half of the rule, as future-work items filed at launch. The remaining 2, Prior-Auth Co-Pilot issues #6 and #7, were filed on 28 October 2026, after that product shipped on 21 October 2026; each body closes by naming itself a roadmap issue opened at the v0.2 launch, but neither was filed at the product's original launch, so neither meets the rule as stated, and Section 3.2 calls them post-launch non-roadmap items. An issue counts as external when its author is anyone other than <code>rtmalikian</code>. There are none. A star counts as reception; a fork counts as reuse. The paper reports both as zero or near zero, and does not treat the absence of reception as evidence of anything except that the products have not been found.</p>
+<p>The coding is single-author coding: the coder is the author of the products. No second coder exists, and the paper states that limit plainly. Theme counts should be read as the author's own classification of his own work, not as an independent judgement.</p>
+<h3>2.3 Literature position</h3>
+<p>The literature position in Section 1 comes from peer-reviewed sources and two clearly labelled non-peer-reviewed sources, each checked against its source before writing: the American Medical Association prior authorisation survey, which is grey literature and is labelled as such, and the Kincaid readability report, which is a technical report and is labelled as such. The literature search for this paper was a targeted verification search run on 25 November 2026, not a database search with pre-set inclusion criteria, because this paper is a retrospective analysis of a product record, not a review. The cited literature frames the record; it is not the study's data. No absence claim is made from that search: the paper does not claim that no peer-reviewed paper on automated teach-back exists, and it does not claim that no other product shipped a fix with a measurement attached. The automated teach-back literature was not systematically searched, so the paper rests its teach-back discussion on the human teach-back literature [5][6] and states that limit here. A reference-verification log for references 1 to 21 is deposited as <code>evidence/reference_verification_log.md</code>. Reference 22 cites the CMS final-rule page directly, accessed 25 November 2026.</p>
+<h3>2.4 Ethics and reporting</h3>
+<p>This study used public software records only. It involved no patient data, no clinical records, and no private messages. No third party's personal data were extracted: the dataset contains only the author's own public repositories and public repository metadata. It makes no clinical recommendation to any reader. Every product in the series carries a proof-of-concept disclaimer at the top of its README, verified live as line 1 of the README file of all eight products, stating that the tool has not been tested clinically, is not a medical device, does not diagnose or treat, and that outputs may be wrong. The paper repeats that scope: nothing here is a recommendation for any individual reader's care.</p>
+<p>The disclaimer does not by itself settle whether a product is a medical device. No medical-device classification analysis has been carried out for any of the eight products, and none is claimed here. Classification turns on intended use as a regulator assesses it, not on a README banner. Four of the products perform triage or screening functions that a regulator would assess on that basis: FaceFlag assigns stroke-pattern zones, Pose-Not-Pixels assigns screening flags, Callback Checklist creates red-flag escalation tasks, and WoundDelta triggers seek-clinician-review prompts. No clearance or conformity assessment has been sought for any product, in the United States or in any other jurisdiction, and the jurisdictions considered for this statement are the United States and the United Kingdom, where the author has practised and where the products are publicly available. The products are publicly available through the repository links in Data Availability and through demo links in the READMEs, so this is not a closed bench experiment. The "not a medical device" wording in this paper reports what the README disclaimers state; it is not a finding of this study. Section 4.5 carries the same limit.</p>
+<p>No reporting checklist for trials, reviews, or observational studies fits a retrospective analysis of public software records. The checklists considered and set aside are CONSORT (a trial checklist; this paper reports no trial), PRISMA 2020 (a review checklist; this paper reports no review), and STROBE (an observational-studies checklist; this paper reports no human subjects and no exposure-outcome analysis). Two further checklists were considered for the eval claims in Table 6. STARD, for diagnostic accuracy reporting, does not apply as written, because Table 6 reports no diagnostic accuracy study: its numbers are deterministic checks on synthetic fixtures with known ground truth, with no patients, no reference standard applied to people, and no sensitivity or specificity estimated. TRIPOD+AI, for prediction model reporting, does not apply as written, because no prediction model was developed or validated on patient data: the products' checks are rule-based gates on fixtures the author wrote. The reporting standard this paper follows is the series' standing format for retrospective product-record analyses, and no checklist of any kind was completed for this paper. That is stated here plainly rather than left implied.</p>
+<h2>3. Results</h2>
+<h3>3.1 The record in numbers</h3>
+<p>The author's full GitHub record held 256 pull requests at extraction on 25 November 2026, across 105 distinct repositories. The eight products in this paper are repositories, not pull requests: they were built as net-new repos, pushed directly, so they do not appear in the pull-request count at all. The full record is tabulated in Appendix A, with the Week 6 comparison, because it does not bear on any research question in this paper.</p>
+<h3>3.2 The eight products</h3>
+<p>Eight products shipped between 19 and 30 October 2026, twelve days from the first to the last. Two products shipped on each of three days, 23, 24, and 30 October, with single ships on two further days, 19 and 21 October, and a six-day gap between 24 and 30 October. Four intended modalities are covered: text (2), vision (3), video (1), and voice (2). By shipped input the split is text (2 products: Discharge Decoded and Prior-Auth Co-Pilot), photo (2 products: WoundDelta and PillTray), landmark JSON (2 products: Pose-Not-Pixels and FaceFlag), and voice products that accept no audio (2 products: Callback Checklist and MyVoice Lexicon). All eight are written in Python. Figure 1 shows the timeline, and Table 2 lists all eight with their counts.</p>
+<p><img alt="Figure 1" src="figures/figure1-ship-timeline.png" /></p>
+<p><strong>Figure 1.</strong> Eight products shipped in 12 days, 19 to 30 October 2026. Colour is shipped input: blue is text, green is photo, purple is landmark JSON, red is voice with no audio input. Test counts are as stated in each live README, except Discharge Decoded and MyVoice Lexicon, whose counts come from the dated build record at ship. Ship dates are first public push dates in Pacific Time. Source: week7_product_dataset.csv version 2, extraction 25 November 2026.</p>
+<p><strong>Table 2.</strong> The eight products, in ship order. Stars, forks, open issues, and last push are live at extraction, 25 November 2026. Test counts are live README counts at extraction, except Discharge Decoded (35) and MyVoice Lexicon (40), whose counts come from the dated build record at ship (see footnotes). Prior-Auth Co-Pilot shipped v0.1 with 51 tests and reached 104 only in v0.2, live at extraction.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Shipped</th>
+<th>Modality (intended)</th>
+<th>Shipped input</th>
+<th>Tests</th>
+<th>Tests at ship</th>
+<th>Stars</th>
+<th>Forks</th>
+<th>Open issues</th>
+<th>Last push</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discharge Decoded</td>
+<td>19 Oct 2026</td>
+<td>Text</td>
+<td>Text (paste; photo via OCR)</td>
+<td>35*</td>
+<td>35</td>
+<td>0</td>
+<td>0</td>
+<td>6</td>
+<td>30 Oct 2026</td>
+</tr>
+<tr>
+<td>Prior-Auth Co-Pilot</td>
+<td>21 Oct 2026</td>
+<td>Text</td>
+<td>Text (encounter note)</td>
+<td>104</td>
+<td>51</td>
+<td>1</td>
+<td>0</td>
+<td>8</td>
+<td>30 Oct 2026</td>
+</tr>
+<tr>
+<td>WoundDelta</td>
+<td>23 Oct 2026</td>
+<td>Vision</td>
+<td>Photo</td>
+<td>43</td>
+<td>43</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>31 Oct 2026</td>
+</tr>
+<tr>
+<td>PillTray</td>
+<td>23 Oct 2026</td>
+<td>Vision</td>
+<td>Photo</td>
+<td>30</td>
+<td>30</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>31 Oct 2026</td>
+</tr>
+<tr>
+<td>Pose-Not-Pixels</td>
+<td>24 Oct 2026</td>
+<td>Video</td>
+<td>Landmark JSON (no video accepted)</td>
+<td>54</td>
+<td>54</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>28 Oct 2026</td>
+</tr>
+<tr>
+<td>FaceFlag</td>
+<td>24 Oct 2026</td>
+<td>Vision</td>
+<td>Landmark JSON (no photo accepted)</td>
+<td>44</td>
+<td>44</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>28 Oct 2026</td>
+</tr>
+<tr>
+<td>Callback Checklist</td>
+<td>30 Oct 2026</td>
+<td>Voice</td>
+<td>Compiled checklist (no audio or transcript input)</td>
+<td>44</td>
+<td>44</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>30 Oct 2026</td>
+</tr>
+<tr>
+<td>MyVoice Lexicon</td>
+<td>30 Oct 2026</td>
+<td>Voice</td>
+<td>Typed text (simulated ASR; no audio recognised)</td>
+<td>40*</td>
+<td>40</td>
+<td>0</td>
+<td>0</td>
+<td>5</td>
+<td>30 Oct 2026</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>12 days</td>
+<td>4 intended modalities</td>
+<td>4 shipped input types</td>
+<td>394 live</td>
+<td>341 at ship</td>
+<td>1</td>
+<td>0</td>
+<td>44</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>* Ship-record count: the live README states no test count for this product. Discharge Decoded: 34 test functions, one parametrised over two fixtures, giving 35 pytest items (evidence/pytest_collect_discharge-decoded.txt). MyVoice Lexicon: 38 test functions, two parametrised over two tiers each, giving 40 pytest items (evidence/pytest_collect_myvoice-lexicon.txt).</p>
+<p>The products, in their own words as stated in their live READMEs, are as follows. Every eval or threshold figure in this section is synthetic-fixture only, and the section says so where each figure appears.</p>
+<p><strong>Discharge Decoded</strong> (Week 1, text). A patient photographs or pastes discharge papers and gets a plain-language care plan: a medication schedule with times, red-flag symptoms, a follow-up checklist, and the plan in the patient's language. OCR needs the tesseract binary; without it image upload is disabled and only the paste-text path works. Three checks are measured on synthetic fixtures only: verified extraction, where every medication, follow-up, and warning sign is checked against the source text and anything unverified is dropped or flagged, never presented as fact; a readability target, where every plan is scored with Flesch-Kincaid and rewritten through the gateway until it reads at grade 6 or below, with the score shipped in the API response; and automated teach-back, where the patient explains the critical items back in their own words, the gateway checks coverage against the extracted list, and coaches on gaps until everything is confirmed or the patient opts out. The README uses the word guarantee for the readability target; this paper calls it a target, because the score was measured only on synthetic text. Rewriting stops after a maximum of 3 passes and the plan is then flagged, not forced to grade 6. Flesch-Kincaid is a proxy for readability, not a measure of comprehension: it counts sentence length and syllables, and it does not show whether a tired patient understands when to take a tablet, what a warning sign looks like, or what to do first. Verification is only as good as the OCR text it checks against; a misread source can both hide and invent a medication, so a dropped medication must be flagged to the patient and to a clinician rather than silently omitted, and the README does not state that v0.1.0 does so. Plans require clinician review before a patient acts on them; no such review step is shipped in v0.1.0. Opting out of teach-back means the patient stops the coaching loop at any point: the plan is still given, the uncovered items stay recorded in the completion metric, and no clinician is notified in v0.1.0. There is no stated attempt limit, time limit, rest or resume option, or carer role. Spanish translation is one click; Armenian and more language packs are roadmap items, so patients who read neither English nor Spanish are excluded until those packs arrive. Issues #1 to #5 cover FHIR R4 export, language packs, reminders, EHR ingestion, and teach-back analytics; a sixth issue, filed after launch, covers snapshotting Epic specification provenance. None of the five issue titles begins with "Roadmap"; they qualify as roadmap items because their bodies state future work filed at launch. Discharge Decoded is the worked example in this paper, but it carries no EVIDENCE.md; a reader who wants the tier of a Discharge Decoded number should use the live README thresholds instead.</p>
+<p><strong>Prior-Auth Co-Pilot</strong> (Week 2, text). An encounter note goes through a PHI redaction gate, then the gateway drafts a prior authorisation rationale in which every claim must quote the encounter note verbatim; unsupported claims are dropped and drifting claims flagged. A completeness gate blocks submission until every required criterion in the payer-criteria pack is cited. Submission routes are print, portal, and FHIR, with the fax provider a clearly-marked stub. A status tracker follows the payer response, with renewal reminders and a denial and appeal loop drafted from the original cited claims. No staff time saved has been measured. Submission still ends in manual steps: printing or portal entry by hand, plus clinician review and signing of every packet. The three starter criteria packs (MRI lumbar spine, physical therapy for chronic low back pain, biologic for plaque psoriasis) are templates based on common published criteria, not any payer's actual policy. CMS-0057-F requires impacted payers to implement the Prior Authorization API by 1 January 2027 (Medicare Advantage organisations and state Medicaid and CHIP fee-for-service programmes; Medicaid managed care plans and CHIP managed care entities by the rating period beginning on or after that date, and Qualified Health Plan issuers on the Federally-facilitated Exchanges for plan years beginning on or after that date; drugs excluded) [22]; the product is a preparatory provider-side mapping against that payer obligation, with no live payer connection and no certified PAS implementation. No payer, clearinghouse, or EHR has been connected, and the X12 278 is generated and parsed locally, with nothing transmitted. The demo defaults to open: AUTH_REQUIRED=1 must be set to enforce JWT and API-key authentication, so a practice that follows the Quickstart as written runs an unauthenticated service. The repository has moved further than any other in the series since ship: it reached v0.2, with 104 tests in the live README at extraction against 51 at v0.1, and gained three post-launch issues: two filed at the v0.2 launch (issue #7, replacing the dual-write read path with database reads; issue #6, live-testing the Postgres path and the Kubernetes and Terraform stack), each naming itself a roadmap issue in its body but filed after the original launch, so counted as post-launch non-roadmap items under the Section 2.2 rule, and one Roadmap-titled (issue #8, snapshotting Epic specification provenance).</p>
+<p><strong>WoundDelta</strong> (Week 3, vision). Longitudinal wound change, not diagnosis, measured on synthetic fixtures only. The previous photo is a translucent ghost overlay for comparable re-photography; alignment and diff run in code; the diff mask is both the measurement and a token saving, because unchanged pixels cost zero model calls after a hash check and only the changed crop is sent, at low detail. The frugal tier runs at a median of 260 estimated tokens per pair, against a 300-token budget, on synthetic fixtures only. The README names no assumed user for the photography: re-photography needs the same person, position, and framing each time, and the paper does not assign that work to a patient, a carer, or a clinician, because the README does not. A printed fiducial card for scale, a pharmacist confirmation workflow with a signed-off diff, and FHIR export are roadmap items. The product's own evidence corrections, applied 31 October 2026 and approved by Raphael, replaced a vendor 44% ruler figure with the verified 41% average from Rogers and colleagues [9] and the 29–43% range reported in the Jorgensen review [10].</p>
+<p><strong>PillTray</strong> (Week 4, vision). One tray photo is matched only against the patient's own expected list of about five to ten medications, with local embeddings cached once through <code>/v1/embeddings</code>; the vision model is called through <code>/v1/chat/completions</code> only for ambiguous pills. The eval results are synthetic-fixture only. The manual work is not costed in the README: someone must enter the expected list, take the tray photo, and confirm a mismatch, and the README does not name who that person is. The pharmacist confirmation workflow with a signed-off diff is a roadmap item. The evidence corrections applied 31 October 2026 re-cited the polypharmacy and label-misunderstanding figures to their primary sources.</p>
+<p><strong>Pose-Not-Pixels</strong> (Week 5, video). Version 0.1.0 accepts landmark JSON only: 33 MediaPipe Pose landmarks per frame, supplied by the user. It does not implement live camera extraction, and there is no on-device MediaPipe code in this repository. On-device MediaPipe extraction is a documented integration path, not shipped code. Deterministic code computes Timed Up and Go phases, gait events, joint angles, asymmetries, and cadence from the supplied landmarks; the model only phrases about 100 tokens of metrics JSON into a plain-language note. Video is zero tokens, zero model calls, and zero frames in any gateway log, asserted in CI, because no video ever reaches the gateway. The TUG result at 12 seconds or more is labelled exactly "STEADI screening flag — discuss with clinician", never a risk verdict, because the literature gives sensitivity of 0.32 at the 13.5-second cut-point (scores of 13.5 seconds or more) [12] and no recommended cut-point [13]. All thresholds in this product are app-defined and unvalidated, except the STEADI flag, which is a screening flag for further assessment only. Capture needs a phone at hip height, 3 to 4 metres from the walk path, with the whole body in frame; the README gives the capture guide but does not name whether the patient or a carer holds the phone. The README also names no builder for the on-device MediaPipe capture step and states no build time for it, so neither is stated here.</p>
+<p><strong>FaceFlag</strong> (Week 6, vision). Version 0.1.0 accepts landmark input only. Its flow diagram labels on-device face mesh an integration path, and a live on-device face-mesh extraction path is a roadmap issue. Deterministic code computes asymmetry ratios from the supplied landmarks: brow-raise left against right, mouth-corner excursion left against right, eye-closure gap, and a nasolabial proxy. The output is three zones, Bell's-pattern, stroke-pattern, or indeterminate, in pattern language only. The patient-facing wording, quoted from the deposited safety module (evidence/faceflag_safety.py, function render_result), is as follows. For a stroke-pattern result: "The movements measured are more consistent with a lower-face-predominant pattern: forehead movement is relatively preserved while lower-face movement is markedly asymmetric." For a peripheral-like pattern: "The movements measured are more consistent with a whole-side pattern: forehead and lower-face movement are both reduced on the same side." For an indeterminate result: "The movements measured do not match either classic pattern clearly, or could not be measured reliably. This result is indeterminate." The action text for emergency cases reads: "Action: seek emergency care now. Go to the nearest emergency room or dial 911 immediately, and tell them the time symptoms started if you know it." The action text for a peripheral-like pattern reads: "Action: seek prompt in-person assessment. This pattern still needs a clinician to examine you in person, and it does not exclude a stroke. If the eye will not close, tell the clinician promptly, and if symptoms worsen or become sudden, seek emergency care now." Every output also states that the tool does not diagnose any condition, that sensitivity and specificity are unknown, that a result can still miss a stroke, and that an abnormal pattern does not prove a stroke. That wording has never been tested with patients. A selfie can never rule out stroke: the app never outputs rule-out or reassurance language, a banned-language lint is enforced in CI (the 22 banned phrases are listed in Appendix D), sudden onset or any arm, leg, or speech context answer escalates to emergency evaluation regardless of scores, and indeterminate escalates. Two further rules from the README apply: bilateral weakness goes to indeterminate, because left and right ratios cannot describe bilateral disease; and quality gates fail to escalation, never to reassurance, so a bad capture is reported as "could not be measured reliably", with emergency guidance, not as a low-quality guess. Sensitivity and specificity are stated as unknown until clinical validation.</p>
+<p><strong>Callback Checklist</strong> (Week 7, voice). A checklist compiler and escalation-rule prototype, not a callback product. The discharge summary is compiled once by keyword rules into five to eight fixed questions; fever is a probe and the measured temperature carries the 100.4 degrees Fahrenheit red line, and pain on a 0 to 10 scale carries a red line at 8. Both lines are app-chosen triage lines for a proof of concept, not validated clinical cut-offs. Answers are filled by a small local grammar, yes and no word lists plus a number parser, with Celsius conversion labelled. The grammar is English word lists, so the product is English-only in v0.1.0. A red-flag answer or two no-answers creates one escalation task for a human at the moment the call ends. The README names no escalation owner and no timeframe for that task, and the paper does not invent them. Simulated calls only: the demo runs scripted simulated patients and a step-through browser UI. No telephone network is connected, storage is in-memory, there is no authentication, and the product must not be exposed to a network the operator does not control. A practice that wanted live callbacks would have to build or buy telephony, outbound calling, real speech recognition and synthesis, persistence, and authentication, and name the person who sees each escalation task and how fast they must act. The model-call budget is asserted in tests on synthetic fixtures only: zero chat calls when every answer is nominal, exactly one otherwise, and that call receives structured answers only, never a transcript. The framing is only a triage and escalation safety net, never readmission reduction, because the 2025 synthesis of synchronous post-discharge contacts within 7 days of discharge found no association with reduced 30-day readmission (risk difference 0.00, 95% CI -0.02 to 0.02) [7].</p>
+<p><strong>MyVoice Lexicon</strong> (Week 7, voice). A personal-lexicon communication aid for dysarthric speech that shrinks the output space instead of enlarging the model: a 50 to 300 phrase personal lexicon reranks recogniser n-best lists by ASR-weighted embedding similarity plus a recent-context boost, and one-tap corrections grow the lexicon. The v0.1.0 scope is one speaker profile, and no audio is recorded or recognised: the recogniser is a typed-text simulator, typed text to simulated garbled n-best, labelled simulated, and speech playback is a placeholder tone, not a voice. The lexicon itself is work someone must do: 50 to 300 phrases that a speaker, carer, or clinician must build and maintain, and one-tap correction is a motor and literacy demand on a speaker who may struggle with both. The literature behind it is Green and colleagues' finding that personalised models reached a median word error rate of 4.6% overall but 13% for the severe group [11].</p>
+<h3>3.3 The gateway pattern</h3>
+<p>The READMEs describe a consistent gateway across the eight products. Every product ships <code>/v1/chat/completions</code>, <code>/v1/embeddings</code>, and <code>/v1/models</code>: 8 of 8 on all three endpoints. Two products add <code>/v1/audio/speech</code>, callback-checklist and myvoice-lexicon, and one adds <code>/v1/audio/transcriptions</code>, myvoice-lexicon only, behind a stub. Table 3 gives the endpoint coverage, and Appendix B gives the per-product matrix. The dual-tier pattern, a frugal self-hosted tier and a commercial full-power tier on the same gateway, appears in the six products from Week 3 onward; the first two products use stub, local, and upstream backends instead, with no tiers. The sentence "same schema, same UI, same harness" is stated in the READMEs of four products only (WoundDelta, PillTray, FaceFlag, and MyVoice Lexicon). Pose-Not-Pixels states only that vision and landmark extraction are identical across tiers, and Callback Checklist states that the tiers share one gateway and one schema, with identical engine, grammar, and escalation rules, but says nothing about the same UI or the same harness. The full tier buys richer phrasing, longitudinal context, or a verifier pass, never a different measurement.</p>
+<p><strong>Table 3.</strong> Gateway endpoints shipped, counted from each live README. All eight ship the three core endpoints.</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint</th>
+<th>Products shipping it</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/v1/chat/completions</code></td>
+<td>All 8</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td><code>/v1/embeddings</code></td>
+<td>All 8</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td><code>/v1/models</code></td>
+<td>All 8</td>
+<td>8 of 8</td>
+</tr>
+<tr>
+<td><code>/v1/audio/speech</code></td>
+<td>callback-checklist, myvoice-lexicon</td>
+<td>2 of 8</td>
+</tr>
+<tr>
+<td><code>/v1/audio/transcriptions</code></td>
+<td>myvoice-lexicon (stub path only)</td>
+<td>1 of 8</td>
+</tr>
+</tbody>
+</table>
+<p>Pose-Not-Pixels is the thinnest endpoint evidence in this table: its README states all three core endpoints in one prose sentence and shows only <code>/v1/models</code> in its API sketch, while the other seven products list the endpoints in a table. The 8-of-8 count is correct on the README text, but the evidence depth is uneven.</p>
+<p>The backend picture is less uniform than Section 1 first suggests. Table 4 gives the per-product backends, from the endpoint and tier matrix in evidence/endpoint_tier_matrix.csv.</p>
+<p><strong>Table 4.</strong> Backends shipped per product. "Local" means a local model backend; for MyVoice Lexicon the local backend covers the chat and embedding slots only, and its audio endpoints are stub-only in v0.1.0.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Stub</th>
+<th>Local model</th>
+<th>Upstream</th>
+<th>Audio note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discharge Decoded</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No audio endpoints</td>
+</tr>
+<tr>
+<td>Prior-Auth Co-Pilot</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No audio endpoints</td>
+</tr>
+<tr>
+<td>WoundDelta</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No audio endpoints</td>
+</tr>
+<tr>
+<td>PillTray</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No audio endpoints</td>
+</tr>
+<tr>
+<td>Pose-Not-Pixels</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No audio endpoints</td>
+</tr>
+<tr>
+<td>FaceFlag</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No audio endpoints</td>
+</tr>
+<tr>
+<td>Callback Checklist</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Speech endpoint ships; the stub plays deterministic tone prompts, and the only non-stub option sends data upstream</td>
+</tr>
+<tr>
+<td>MyVoice Lexicon</td>
+<td>Yes</td>
+<td>Yes (chat and embedding slots only)</td>
+<td>Yes</td>
+<td>Transcription is a text simulator and speech is a placeholder tone; real local ASR and TTS wiring is roadmap item 1</td>
+</tr>
+</tbody>
+</table>
+<p>Three safety patterns repeat across the series, and each is described in the READMEs as enforced by a test rather than stated as a hope. No code, test run, or CI log is deposited with this paper, so the paper reports what the READMEs describe and does not claim to have checked the enforcement itself. First, verified generation: every extracted or drafted claim must quote or match its source, and anything unverified is dropped or flagged. Discharge Decoded drops unconfirmed medications. Prior-Auth Co-Pilot drops claims that do not quote the note. Second, payload discipline: the gateway rejects what it should never receive. Pose-Not-Pixels rejects video and frame payloads. FaceFlag rejects image and video payloads at the gateway and photo payload shapes at the product API. Callback Checklist rejects transcript-shaped payloads. Third, language discipline: FaceFlag lints banned reassurance language in CI and requires the disclaimer and warning language in output templates; PillTray checks every summary against a banned advice-phrase list. Seven of the eight READMEs mention or link an EVIDENCE.md file: three link it (pill-tray, prior-auth-copilot, wound-delta) and four mention it by name in plain text (callback-checklist, faceflag, myvoice-lexicon, pose-not-pixels). All seven files exist at the repository root, confirmed by contents API calls deposited in evidence/. Four of the seven were line-checked for this revision (faceflag, pill-tray, pose-not-pixels, wound-delta). Three of those four state each claim, its citation, its evidence tier, and what it does and does not prove in per-claim columns (faceflag, pill-tray, wound-delta); pose-not-pixels states claim, citation, and tier per claim and carries the does-not-prove content in a product-level section, not in per-claim columns. The other three were deposited but their tier tables were not line-checked (prior-auth-copilot, callback-checklist, myvoice-lexicon). Discharge Decoded is the exception: it has no EVIDENCE.md file, confirmed by a 404 from the contents API on 25 November 2026. A reader who wants the tier of a Discharge Decoded number should use the live README thresholds instead, because the achieved values in Table 6 are not tier-labelled in the live record.</p>
+<p>The input side of the pattern is thinner than the modality labels suggest. The input accounting below states per product what input the gateway never received.</p>
+<p><strong>Table 5.</strong> What input the gateway never received, per product (v0.1.0 unless stated).</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Input the gateway never received</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discharge Decoded</td>
+<td>Video; photos reach the pipeline only as OCR text, and only when the tesseract binary is present</td>
+</tr>
+<tr>
+<td>Prior-Auth Co-Pilot</td>
+<td>A live payer response; the X12 278 is generated and parsed locally, and nothing is transmitted</td>
+</tr>
+<tr>
+<td>WoundDelta</td>
+<td>A real photo; evals run on code-drawn ellipses, and only the changed crop is sent, at low detail</td>
+</tr>
+<tr>
+<td>PillTray</td>
+<td>A real pill photo; evals run on code-drawn pills, and the vision model is called only for ambiguous pills</td>
+</tr>
+<tr>
+<td>Pose-Not-Pixels</td>
+<td>Video and frames; landmark JSON is supplied by the user, and on-device sensing is an unshipped integration path</td>
+</tr>
+<tr>
+<td>FaceFlag</td>
+<td>A photo and video; landmark JSON is supplied by the user, and on-device face mesh is an unshipped integration path</td>
+</tr>
+<tr>
+<td>Callback Checklist</td>
+<td>Audio and transcripts; the gateway receives structured answers only, in one end-of-call summary call</td>
+</tr>
+<tr>
+<td>MyVoice Lexicon</td>
+<td>Audio; typed text stands in for recognised speech, and speech output is a stub tone</td>
+</tr>
+</tbody>
+</table>
+<p>The gateway's payload-rejection checks are vacuous where a product refuses the payload entirely: rejecting video it never receives shows nothing about handling video. That limit applies to Pose-Not-Pixels, FaceFlag, Callback Checklist, and MyVoice Lexicon, and Section 4.1 applies the paper's falsification criterion to it.</p>
+<h3>3.4 The test suites and what they measure</h3>
+<p>The eight test suites totalled 341 tests at ship and 394 in the live record at extraction on 25 November 2026. The difference is 53 tests added by Prior-Auth Co-Pilot v0.2 after ship. Figure 2 shows the distribution by live count. Prior-Auth Co-Pilot dominates the live count at 104, because v0.2 added persistence, authorisation, and role-based access control tests to the original 51. The other seven sit between 30 and 54. The count is not a quality measure, and the paper does not treat it as one: a suite of 104 tests on synthetic fixtures shows the workflow runs, not that the workflow is right. A breakdown of the 394 by test type (unit, eval, infrastructure) is not stated in the deposited READMEs for most products, so the paper reports the vintage split and the live total only as a count. No conclusion in this paper uses the live total as evidence of build discipline.</p>
+<p><img alt="Figure 2" src="figures/figure2-tests-per-product.png" /></p>
+<p><strong>Figure 2.</strong> Tests passing per product (synthetic fixtures), 394 in total at extraction. Counts are as stated in each live README, except Discharge Decoded (35) and MyVoice Lexicon (40), whose counts come from the dated build record at ship and were re-verified by counting test functions in the local build trees. Prior-Auth Co-Pilot is 104 in the live README (v0.2 at extraction, 25 November 2026); it shipped v0.1 with 51 tests, so the at-ship total is 341, not 394. Source: week7_product_dataset.csv version 2.</p>
+<p>Table 6 gives the headline eval result for each product, with its source labelled per metric. Every result is synthetic-fixture only. The thresholds the harnesses enforce are in the live READMEs; the achieved values below are what the harness measured on the shipped fixtures. Wilson 95 percent intervals are computed from the paper's own denominators. They describe uncertainty over the fixture set, not inference to any patient population, because the fixtures are not a sample from any population. Where n is not stated, no interval is computed, and the cell says so.</p>
+<p><strong>Table 6.</strong> Headline eval result per product. All results are synthetic-fixture only (Tier 4). No product has real-patient, real-photo, or real-audio validation. Proportions, errors, and intervals use two decimals with the fraction shown; the stub median assembly time (about 0.001 s) and whole-number counts and ratios are shown as integers.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Headline eval result</th>
+<th>n</th>
+<th>Wilson 95% interval</th>
+<th>Gate threshold and headroom</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discharge Decoded</td>
+<td>Extraction precision 1.00 (4 of 4); recall 1.00 (4 of 4); red-flag recall 1.00 (5 of 5); Flesch-Kincaid maximum 4.40 (fixtures 3.48 and 4.40)</td>
+<td>4 medications, 5 red flags, 2 fixtures</td>
+<td>0.51 to 1.00 (4 of 4); 0.57 to 1.00 (5 of 5)</td>
+<td>Precision and recall at least 0.80; red-flag recall at least 0.70; grade at most 6.00. Headroom: 0.20, 0.20, 0.30, and 1.60 grades</td>
+<td>19 Oct 2026 agent note and 25 Nov 2026 rerun, both deposited in evidence/. Live README states thresholds only. No dated 19 Oct 2026 CI log exists</td>
+</tr>
+<tr>
+<td>Prior-Auth Co-Pilot</td>
+<td>Precision 1.00; recall 1.00; unsupported-claim rate 0.00; median assembly about 0.001 s on stub</td>
+<td>Not stated for any cell</td>
+<td>Not computable; n not stated</td>
+<td>Precision and recall at least 0.90; unsupported-claim rate 0.00. Headroom 0.10 on the value, with n unknown</td>
+<td>Live README v0.2</td>
+</tr>
+<tr>
+<td>WoundDelta</td>
+<td>Area-change MAE 0.07 percentage points (maximum 0.12); red-flag recall 1.00 (10 of 10); benign fixtures quiet 4 of 4; frugal median 260 tokens per pair</td>
+<td>10 red-flag cases; 4 benign fixtures; image-pair count not stated</td>
+<td>0.72 to 1.00 (10 of 10); 0.51 to 1.00 (4 of 4)</td>
+<td>MAE below 10 percentage points; recall at least 0.90; tokens at most 300 per pair. Headroom: MAE about 143 times below the fail line; recall 0.10; tokens 40</td>
+<td>Live README</td>
+</tr>
+<tr>
+<td>PillTray</td>
+<td>Mismatch recall 1.00 (11 of 11); zero-VLM share 0.71 (10 of 14)</td>
+<td>11 mismatch events; 14 trays</td>
+<td>0.74 to 1.00 (11 of 11); 0.45 to 0.88 (10 of 14)</td>
+<td>Recall at least 0.95; zero-VLM share at least 0.70. Headroom: recall 0.05; share 0.01, so one tray the other way (9 of 14, 0.64) fails</td>
+<td>Live README</td>
+</tr>
+<tr>
+<td>Pose-Not-Pixels</td>
+<td>TUG error 0.00 s on the standard synthetic TUG (10.40 s total), markers supplied; knee ROM error 0.09 degrees; hip ROM error 0.02 degrees; stance-time asymmetry error 1.72 points; HKA error 0.00 degrees; varus-thrust error 0.11 degrees; Trendelenburg error 0.00 degrees</td>
+<td>1 for the TUG case; case counts not stated for the ROM and asymmetry errors</td>
+<td>Not computable for n equals 1; not computable where n is not stated</td>
+<td>TUG error below 0.50 s is a target to be demonstrated on pose video, not a pass threshold; HKA bar below 5 degrees applies to real captures and is not demonstrated</td>
+<td>Live README for the errors; ship record 24 Oct 2026</td>
+</tr>
+<tr>
+<td>FaceFlag</td>
+<td>Brow ratio error within 0.02; smile ratio error within 0.02</td>
+<td>Not stated</td>
+<td>Not computable; n not stated</td>
+<td>No threshold stated. The harness fails the build if a zone case is wrong, banned language appears, required language is missing, or an escalation-path case misroutes</td>
+<td>Live README</td>
+</tr>
+<tr>
+<td>Callback Checklist</td>
+<td>Red-flag recall 1.00 (18 of 18); answer-slot accuracy 1.00 (52 of 52)</td>
+<td>18 red-flag cases; 52 slots; number of simulated calls not stated, so the slots are clustered within an unstated number of calls</td>
+<td>0.82 to 1.00 (18 of 18); 0.93 to 1.00 (52 of 52)</td>
+<td>Recall at least 0.95; slot accuracy at least 0.95. Headroom: 0.05 and 0.05</td>
+<td>Live README</td>
+</tr>
+<tr>
+<td>MyVoice Lexicon</td>
+<td>In-lexicon phrase accuracy 0.95 (19 of 20); out-of-lexicon: 0 of 10 forced into a wrong phrase, 8 of 10 exact through a flagged raw fallback, 2 of 10 garbled</td>
+<td>20 in-lexicon phrases; 10 out-of-lexicon phrases</td>
+<td>0.76 to 0.99 (19 of 20)</td>
+<td>The harness fails the build if any out-of-lexicon fixture is force-matched. Headroom: zero forced matches against a zero tolerance</td>
+<td>Live README for the accuracy; ship record 30 Oct 2026; miss phrase from the deposited test file, lines 155 and 210 to 211</td>
+</tr>
+</tbody>
+</table>
+<p>The denominators are small, and the missing ones matter as much as the stated ones. Discharge Decoded rests on 4 medications and 5 red flags across 2 fixtures. Prior-Auth Co-Pilot states no denominator for precision, recall, unsupported-claim rate, or median assembly time. WoundDelta rests on 10 red-flag cases and 4 benign fixtures, with no stated image-pair count for the MAE. PillTray rests on 11 mismatch events and 14 trays. Pose-Not-Pixels rests on a single TUG case, with no stated case count for the ROM and asymmetry errors. FaceFlag states no case count and no threshold for its ratio errors. Callback Checklist rests on 18 red-flag cases and 52 slots, with no stated number of simulated calls. MyVoice Lexicon rests on 20 in-lexicon phrases and 10 out-of-lexicon phrases. A recall of 1.00 on 10 cases is a pass on a smoke test, not an accuracy claim, and the intervals show it: 10 of 10 still allows 0.72 at the lower bound. One missed red flag would take WoundDelta recall to 0.90 (9 of 10) and Callback Checklist recall to 0.94 (17 of 18), below its 0.95 gate.</p>
+<p>Two details deserve attention here. First, the TUG error of 0.00 s is a single-case determinism check, not a measurement of accuracy: event markers were supplied as inputs, so the TUG total is arithmetic on those timestamps, and deterministic code returns the expected output. The row reports the full error set, including the stance-time asymmetry error of 1.72 points, which the first version omitted. Second, the products report their misses honestly where they have them. MyVoice Lexicon reports the one in-lexicon miss, "i need my medicine" in the severe case, sourced to the deposited test file, where the comment reads "The honest miss: every simulated candidate garbles 'medicine' beyond the threshold". A request for medicine is the kind of miss that matters at night, for a speaker who cannot correct it easily, and one-tap correction demands motor control and literacy from a speaker who may struggle with both. The product also reports its out-of-lexicon results separately, 8 of 10 exact through a flagged raw fallback and 2 of 10 garbled, rather than folding them into the headline 95%. PillTray's zero-VLM share passes its threshold by a single tray, and the README states plainly that both tiers score recall 1.00 "because the fixtures are easy for the code path"; that caveat belongs with the number, and it is stated here.</p>
+<h3>3.5 Reception</h3>
+<p>Reception is near zero, and the paper reports it plainly because the products were published publicly. Across the eight products: 1 star, 0 forks, and 44 open issues. The single star sits on prior-auth-copilot. No product has a pull request, a comment, or an issue from anyone other than the author. All 44 open issues are the author's own, all open, none closed: 42 are roadmap items under the Section 2.2 rule, 7 Roadmap-titled and 35 qualifying under the body half as future-work items filed at launch, and the remaining 2 are the post-launch Prior-Auth Co-Pilot issues #6 and #7, filed at the v0.2 launch. Figure 3 shows the reception.</p>
+<p><img alt="Figure 3" src="figures/figure3-record-and-reception.png" /></p>
+<p><strong>Figure 3.</strong> Reception of the eight products at extraction, 25 November 2026: 1 star, 0 forks, 44 open issues, all of them the author's own: 42 roadmap items under the Section 2.2 rule and 2 post-launch non-roadmap items. The star bar reads 1 against a 0 to 50 scale, so it is barely visible; the value labels give the counts. Source: week7_product_dataset.csv version 2.</p>
+<p>Six repositories had post-ship pushes. Discharge Decoded was pushed on 30 October 2026 and gained a sixth issue on Epic specification provenance. Prior-Auth Co-Pilot was pushed on 30 October 2026, reached v0.2 with 104 tests, and gained three issues: replacing the dual-write read path with database reads, live-testing the Postgres path and the Kubernetes and Terraform stack, and snapshotting Epic specification provenance. WoundDelta and PillTray were pushed on 31 October 2026 for the evidence corrections Raphael approved that day. Pose-Not-Pixels and FaceFlag were last pushed on 28 October 2026, and the two voice products have not been pushed since their ship date, 30 October 2026. No product has a closed issue. The launch drafts for all eight products were delivered to Raphael for manual posting, and whether he posted them is unknown; the paper does not claim they were posted, and the reception numbers are consistent with them not having travelled far.</p>
+<h2>4. Discussion</h2>
+<h3>4.1 The literature documents the problem; the record describes the mechanism</h3>
+<p>The literature in Section 1 documents that the problems are real and large: comprehension not demonstrated in at least one domain in 78% of 140 emergency patients or caregivers [1], discharge instructions written at grade 9.1 against a recommended sixth-grade level [3], 40 prior authorisations a week consuming 13 hours [8], ruler wound measurement overestimating area by 41% [9], severe dysarthric speech at 13% median word error rate even with personalised models [11]. What this record describes, eight times over, on synthetic fixtures only, is a product that ships the fix with a measurement attached. Each product names the failure in numbers, ships a mechanism aimed at it, and runs a harness designed to fail the build when the mechanism regresses, not yet shown to fail a build. The contribution of this paper is not a new finding about any of those problems. It is a description of what one builder did when he repeated the same build discipline across eight of them in twelve days, with the same architecture each time and three safety patterns repeating across the series, as far as the READMEs describe them.</p>
+<p>The paper states its falsification criterion here, because the first version stated none. The gateway pattern, as first stated, would have counted as failing if any product had needed a second gateway, an endpoint outside the gateway, or a different schema for its tiers; or if any product had shipped without the three core endpoints; or if any product's only local option had sent patient documents upstream. Applied retrospectively, the pattern as first stated fails that criterion. The three core endpoints hold in 8 of 8 products, and no product needed a second gateway, so the core-gateway part passes. The dual-tier part fails: the first two products have no tiers, so the pattern did change after product two. The local-backend part fails: Callback Checklist offers no local-model backend, so its only non-stub option sends data upstream, and MyVoice Lexicon's local backend covers chat and embedding slots only. The payload-rejection part is vacuous where products refuse the payload entirely: Pose-Not-Pixels, FaceFlag, Callback Checklist, and MyVoice Lexicon reject inputs they never receive. The schema part is stated for five of the six tiered products and unstated for Pose-Not-Pixels, whose README states the same gateway and identical vision across tiers but never mentions schema. What survives the criterion is narrower: one gateway with the same three core endpoints across the six tiered products, and the same schema across tiers in the five whose READMEs state it, with stub, local, and upstream backends in seven of eight products. That narrowed description is the paper's finding. Reusability beyond these eight instantiations, by a second builder or in a second codebase, is a hypothesis, and Table 7 sets out the study it awaits. The paper's own Section 3.3 once said the dual-tier pattern appears only in the six products from Week 3 onward while the first two use a different backend arrangement; that sentence already contradicted any claim that the pattern never changed, and this revision removes the contradiction by withdrawing the unchanged-pattern claim.</p>
+<h3>4.2 The architecture claim, stated plainly</h3>
+<p>The claim is narrow, and the paper keeps it narrow. The gateway pattern makes the AI part of a clinical product inspectable, swappable, and testable, as far as the READMEs describe it. Inspectable, because every model call passes through one gateway with a ledger, so a reviewer can see what was sent and what came back. Swappable, because one setting changes the backend from a deterministic stub to a local model to an upstream provider, in the seven products that ship a local backend; Callback Checklist is the exception, and MyVoice Lexicon's audio endpoints are stub-only. Testable, because the stub backend makes the whole product deterministic, so the eval harness can assert exact behaviour on fixtures the author wrote. None of that is a claim about clinical effectiveness. A product whose gateway is clean can still be clinically useless, and a product whose eval harness is green can still harm a patient who trusts it. The architecture claim is about the plumbing, and the paper does not let it stand in for a clinical claim.</p>
+<p>The audience for that claim is builders and small services who can read code, not a single-operator practice: a non-developer operator cannot run the eval harness this paper describes, and cannot carry out the install steps in Appendix C. A clinic with a developer on staff that cannot send patient documents outside its walls can still run seven of the eight products locally, where a local backend ships; it cannot run Callback Checklist locally except on the stub, and it cannot run MyVoice Lexicon's audio path locally at all in v0.1.0. The Author reflection in Section 1 describes the clinic the author had in mind when designing. It describes design intent, not a product a small clinic can run as it stands.</p>
+<h3>4.3 Why the numbers are all synthetic, and why that matters</h3>
+<p>Every eval number in Table 6 is a measurement on fixtures the author wrote himself. That is the central weakness of the record, and the paper names it before any reader can. A recall of 1.00 on 10 synthetic red-flag cases says the code handles the 10 cases its author imagined. It says nothing about the eleventh case, the one a real wound or a real discharge summary would present. A Flesch-Kincaid score of 4.40 on synthetic discharge text says the rewrite loop works on synthetic text. It says nothing about a real discharge summary with its abbreviations, its copy-pasted template blocks, and its medication list in a scanned image. The products know this: every README labels its numbers synthetic-fixture only, and seven of the eight carry an EVIDENCE.md that states the tier of each claim. The paper's job is to keep that label attached to every number it reports, so no reader mistakes a smoke test for a validation study.</p>
+<p>There is a second, sharper problem with the numbers. The fixtures were written by the same person who wrote the code, so the harness tests the code against the author's own imagination of the problem. In two products the circularity is stated in the README itself: WoundDelta's fixtures are drawn ellipses "generated by the same code family that measures them", and PillTray's detector "reads the same palette it renders against". A harness cannot fail on the dimension it generates, so near-perfect scores are the expected output of the construction, not evidence about the code. For the other six products no generator-measure sharing is stated in the READMEs; the weaker limit applies there, that the fixtures were written by the same person who wrote the code. That is a real bias, and it is the reason the paper's future work starts with a labelled real-patient validation set rather than a ninth product.</p>
+<p>There is a third problem, about whether the harness can fail at all. No fault-injection or mutation test was run for any product in this record, and the paper reports none. The gates are set far below the achieved values in most products: WoundDelta fails only if area-change MAE reaches 10 percentage points against an achieved 0.07, a factor of about 143; Discharge Decoded red-flag recall must only clear 0.70 against an achieved 1.00. A harness that has only ever passed is untested, and this paper downgrades its description of the harnesses accordingly: they are smoke checks that have not yet been shown to fail a build, not proven guards. The one encouraging sign in the record is that a harness caught a real mistake before shipping: an early MyVoice Lexicon build force-matched out-of-lexicon phrases into wrong lexicon entries, and the harness caught it, the build was fixed, and a regression test now guards the path. That shows a developer catching a bug during development, not a shipped gate failing a build, and the paper states that limit.</p>
+<h3>4.4 Reception: one star</h3>
+<p>The products were published publicly, and so far almost nobody has found them. One star, zero forks, zero external issues, zero external comments, across eight public repositories after a month. Three explanations are possible, and the record cannot distinguish them. The products may be undiscoverable, because the launch drafts were delivered for manual posting and whether they were posted is unknown. They may be untrusted, because a proof-of-concept disclaimer at the top of every README tells a reader plainly that the tool has not been tested clinically. Or they may be unwanted, because the problems they solve are already served by enterprise tools that small clinics cannot afford but large systems can. The paper does not choose between these. It records the number, 1 star, and the implication: the series has shown it can build, and has not yet shown anyone wants what it builds.</p>
+<p>The post-ship movement cuts the other way, slightly. Six repositories had post-ship pushes, and the movement was substantive: a version bump with 53 new tests, three infrastructure issues, and two evidence corrections. It does not change the reception number.</p>
+<h3>4.5 Limitations, bias by bias</h3>
+<p><strong>Single author, single coder.</strong> The author built the products, wrote the fixtures, coded the data, and wrote this paper. Every classification in it is his own judgement of his own work. A second coder would have caught coding disagreements the paper cannot see. The mitigation is transparency: the dataset, the raw API snapshots, and the figure code are deposited with the paper, so a reader can re-derive every number. The finding is also n equals 1 builder with eight template instantiations, not eight independent confirmations. Independent confirmation would need a second builder, a second codebase, or outside reuse, and none exists in the record.</p>
+<p><strong>Synthetic evaluation only.</strong> Every eval result is Tier 4, synthetic fixtures. No real patient, real photo, real audio, or real clinical document was used anywhere in the series. The paper claims nothing about real-world accuracy, safety, or effectiveness, and any reader who quotes a recall of 1.00 without the word synthetic is misquoting the paper. The generator-measure circularity in Section 4.3 applies on top of the synthetic limit for WoundDelta and PillTray, and the fixtures-were-written-by-the-coder limit applies to all eight.</p>
+<p><strong>Small denominators.</strong> The largest eval denominator in the series is 52 answer slots, and the Prior-Auth Co-Pilot precision and recall denominator is not stated, so even that claim carries a caveat: it is the largest stated denominator. Most denominators are 10 to 20 cases. Wilson intervals over the fixture sets are given in Table 6, and they describe uncertainty over the fixtures, not inference to any patient population.</p>
+<p><strong>Harness never shown to fail.</strong> No fault-injection or mutation test was run. The gates in Table 6 sit far below the achieved values in most products, and the harnesses are described here as smoke checks, not proven guards. The single pre-ship catch in MyVoice Lexicon is the only evidence any harness can catch an error.</p>
+<p><strong>No user study.</strong> No clinician, patient, or caregiver has used any of these products in the record. Usability, workflow fit, and trust are unmeasured. Every patient-facing benefit claimed in this paper is author-assumed until patients and carers have tested it. That includes the readability target, the teach-back loop, and the FaceFlag zone wording, none of which has been tested with a patient. The paper's future work starts there, with patient and carer participants given the same standing as operators and developers.</p>
+<p><strong>Patient-specific failure modes.</strong> Flesch-Kincaid is a proxy for readability, not a measure of comprehension, and the rewrite loop stops after 3 passes and flags the plan. Teach-back has no stated attempt limit, time limit, rest or resume option, or carer role, and opting out ends the loop with no clinician notified in v0.1.0. A tired, unwell, or low-literacy patient, a patient who cannot type or speak clearly, or a patient who does not speak English or Spanish, is not accounted for in the shipped products. FaceFlag wording has never been tested with patients, and a stroke-pattern result or an indeterminate result that sends a person to emergency care carries fright, unnecessary emergency attendance, and alert fatigue as real costs, including the risk that a person sent to emergency care for a blurry photo learns to ignore the next alert. OCR limits count as a patient-specific failure mode in their own right: a misread source can hide a medication from the plan a patient follows at home, and a dropped medication must be flagged to the patient and to a clinician.</p>
+<p><strong>Reception measured at one date.</strong> Stars, forks, and issues are a snapshot at 25 November 2026. A product found in December would change the numbers, and the paper's reception claim would go stale. The snapshot date is stated with the claim so a reader can check it.</p>
+<p><strong>Author-position bias.</strong> The author has a professional interest in the architecture being judged reusable, because he built it and writes about it as a clinical AI architect. The panel that reviewed this paper was briefed to test the claims harder, not softer, for that reason, and the disagreements are preserved in the review record.</p>
+<p><strong>Two test counts from the build record, not the live README.</strong> Discharge Decoded (35) and MyVoice Lexicon (40) do not state a test count in their live README. The figures come from the dated build record and were re-verified by counting test functions in the local build trees, with the collection listings deposited. If the live repositories have since changed their suites without updating the README, the counts would be stale. The paper labels their source wherever they appear. The live total of 394 mixes vintages, and a breakdown by test type is not stated in the deposited READMEs.</p>
+<p><strong>Discharge Decoded has no EVIDENCE.md.</strong> Seven of the eight products carry one. The first and most-cited product in the series does not, which weakens the series' own evidence standard at exactly the point a reader looks first. The paper states this rather than repairing it silently, because the repair belongs to the product, not to the paper. A reader who wants the tier of a Discharge Decoded number should use the live README thresholds.</p>
+<p><strong>No device-classification analysis.</strong> Classification has not been assessed for any product, no clearance or conformity assessment has been sought in any jurisdiction, and the README disclaimer does not by itself determine device status. See Section 2.4.</p>
+<h2>5. Conclusions</h2>
+<p>Eight open-source clinical AI products shipped in twelve days in October 2026, across four intended modalities, all built on the same embedded OpenAI-compatible gateway. All eight ship <code>/v1/chat/completions</code>, <code>/v1/embeddings</code>, and <code>/v1/models</code>; two add an audio endpoint and one adds a transcription endpoint behind a stub. By shipped input the split is text (2 products: Discharge Decoded and Prior-Auth Co-Pilot), photo (2 products: WoundDelta and PillTray), landmark JSON (2 products: Pose-Not-Pixels and FaceFlag), and voice products that accept no audio (2 products: Callback Checklist and MyVoice Lexicon). The eight test suites totalled 341 tests at ship and 394 in the live record at extraction, 53 added by Prior-Auth Co-Pilot v0.2 after ship. Every eval result is synthetic-fixture only. Reception is near zero: 1 star, 0 forks, 44 open issues, all of them the author's own: 42 roadmap items under the Section 2.2 rule and 2 post-launch non-roadmap items. The record describes a repeatable build template: one gateway across the eight products, three safety patterns repeating across the series as the READMEs describe them, and one schema across tiers stated in five of six tiered READMEs, checked only on synthetic fixtures. Whether that template is reusable beyond one builder's eight instantiations is a hypothesis, not a finding. The eval harnesses show the code does what it says on fixtures the author wrote, and nothing about real patients. The products were published publicly, and so far almost nobody has found them.</p>
+<h3>5.1 Future work</h3>
+<p>Three follow-ups are set out below, in this order. All three are design outlines, not joinable protocols: each names what is still missing before it could run.</p>
+<p><strong>Table 7.</strong> Labelled real-patient validation study for Discharge Decoded. Design outline. The study the series needs first.</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Setting</td>
+<td>One small primary care practice, plus the author's own test bench for the harness side. No hospital system is involved. No host practice is identified yet, and no relationship between a host practice and the author exists yet.</td>
+</tr>
+<tr>
+<td>Version and commit</td>
+<td>Discharge Decoded v0.1.0 or later, recorded by commit hash, installed from a release, not built from main.</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>50 de-identified discharge summaries, consented for research use, with a labelled ground truth for medications, follow-up items, and warning signs, built by two independent annotators with adjudication. The labelling protocol is written before annotation starts.</td>
+</tr>
+<tr>
+<td>n</td>
+<td>50 summaries. No precision rationale is given: 50 is a pilot size, and the study reports intervals rather than a powered comparison.</td>
+</tr>
+<tr>
+<td>Primary metric</td>
+<td>Medication extraction precision and recall against the labelled ground truth, and red-flag recall, reported with denominators, not as percentages alone.</td>
+</tr>
+<tr>
+<td>Secondary metrics</td>
+<td>Flesch-Kincaid grade of the final plan for each summary; teach-back completion rate and coverage, measured with five volunteer patients explaining the plan back, with consent; opt-outs and their reasons, alongside completion.</td>
+</tr>
+<tr>
+<td>Success criterion</td>
+<td>Precision and recall at or above 0.80 on the labelled set, and red-flag recall at or above 0.70. These thresholds are copied from the synthetic harness thresholds, with no justification stated for real data. If the product fails on real summaries, the failure is reported with the cases that broke it, and the thresholds are not lowered to pass.</td>
+</tr>
+<tr>
+<td>Clinician review rule</td>
+<td>A clinician reviews every plan before any volunteer sees it. If a plan is wrong, it is withheld from the volunteer, the volunteer is told the plan was not ready, and the error is logged as a study finding. No volunteer sees an unreviewed plan.</td>
+</tr>
+<tr>
+<td>Operator time and cost</td>
+<td>Labelling is the costed part: two annotators, 30 minutes per summary each, each annotator labelling all 50 summaries, which is 50 person-hours combined (25 hours each). Adjudication is a planning assumption, not a measured cost: 10 minutes per summary, about 8 person-hours. Not yet costed, and the protocol must fix them before recruitment: annotator training; de-identification and consent work; practice staff time to select and supply 50 summaries; installation, local-model hardware, and operator time; teach-back session time (planning assumption 30 minutes per volunteer) plus staff time to run the sessions; and the ethics-review and data-protection timeline. No planning rate is fixed, so no money total is given: cost equals hours times the rate once fixed.</td>
+</tr>
+<tr>
+<td>Governance basis</td>
+<td>Required before any real clinical document is touched. Review body to be approached: the host practice's research ethics committee; none has been approached, because no host practice is identified. Consent type: written consent, for the summaries and for the five teach-back volunteers. De-identification method: removal of direct identifiers by practice staff before any document leaves the practice, with date shifting to be specified in the protocol. Data controller: the host practice. Retention period: to be fixed in the protocol; none is set. Route: de-identification, not a HIPAA authorisation route, because no identified data leaves the practice. Volunteers may withdraw at any time with no consequence; compensation is not fixed. The local backend is the only backend used.</td>
+</tr>
+<tr>
+<td>Patient voice</td>
+<td>The five teach-back volunteers are asked, in their own words, whether the plan made sense and what confused them, and what they said is reported. Volunteers are recruited across low-literacy, non-English-speaking, and older patients and carers, rather than from willing volunteers alone. Per-volunteer time and staff time are recorded.</td>
+</tr>
+</tbody>
+</table>
+<p>The hypothesis from this paper is that the product will pass on extraction and fail on something the fixtures never imagined, most likely a medication list format or an abbreviation the synthetic data did not contain. The study should be designed to find that failure, not to confirm the harness.</p>
+<p>The second follow-up is a reception study: find out why the products have not been found. Interview five small-clinic operators, five open-source health developers, five patients, and five carers about how they look for tools, show them the repositories, and record what stops them: discoverability, the proof-of-concept disclaimer, missing features, or no need. Interviews run 45 minutes each as a planning assumption, plus reading time. Recruitment is not fixed yet: operators and developers through the series' public repositories and local practice contacts, patients and carers through the host practice once one is identified. Consent is written, under the same review route as Table 7. Products are shown by guided walkthrough on the author's machine, because a non-developer operator cannot install or run them. Interview data are stored on the author's machine, de-identified. Patients and carers take part with the same standing as operators and developers. The study reports what they said, not what the author hoped they would say. Before any claim is made about whether the FaceFlag zone wording reassures or frightens a patient, a patient wording test is required: discharged patients and carers read the FaceFlag pattern and action wording and say, in their own words, what they understood and what they would do next.</p>
+<p>The third follow-up is a ninth product, built only after the first two report. If the validation study finds the pattern holds on real documents, the next product should be the referral tracker from the original shortlist, because lost referrals are the remaining high-demand, low-supply problem the series vetted and did not build. If the validation study finds the pattern breaks, the next work is a repair, not a product.</p>
+<h3>5.2 Implications</h3>
+<p>A single builder, working in the open for twelve days, shipped eight clinical AI products on one architecture, with 341 tests at ship and harnesses designed to fail the build when a product gets worse, not yet shown to fail a build. That is a usable pattern for builders and small services who can read code, and the audience for it is exactly that group, not a single-operator practice: a non-developer operator cannot run the eval harness this paper describes, and cannot carry out the install steps in Appendix C. The advice sentences that follow are author advice, not implications of this study. Build the gateway first, before the first feature, because the gateway is what makes the features testable and the backends swappable. Write the eval harness with the first feature, not after it, because a harness written after the product only ever passes, and then test whether the harness can catch a real error, rather than assuming it can. State the evidence tier of every number in the README, and put the disclaimer first, before the title, because a reader who finds the product through a search result should meet the limit before the promise. Discharge Decoded, the first and most-cited product in this series, still carries no EVIDENCE.md, so the series does not yet meet its own standard at the point a reader looks first. And measure reception honestly: a product nobody has found is a product nobody uses, whatever its test count says. The privacy architecture is only as good as the node that keeps it running: where a local backend ships, the gateway keeps patient documents at home by design, and it does not by itself make the model outputs safe, accurate, or understood. Treat an eval harness that has only ever passed as untested.</p>
+<h2>Declarations</h2>
+<p><strong>Funding.</strong> None. This work received no grant or sponsor support.</p>
+<p><strong>Conflicts of interest.</strong> The author declares a conflict of interest arising from his position as the builder of the eight products analysed here: he is the builder whose work is being evaluated, the coder of his own products, and the subject of the analysis. He declares no other conflicts of interest and no industry affiliations of any kind. The author is an independent researcher. The author-position interest is disclosed here as well as in Sections 2.2 and 4.5.</p>
+<p><strong>Data availability.</strong> Every product analysed here is public at github.com/rtmalikian/discharge-decoded, github.com/rtmalikian/prior-auth-copilot, github.com/rtmalikian/wound-delta, github.com/rtmalikian/pill-tray, github.com/rtmalikian/pose-not-pixels, github.com/rtmalikian/faceflag, github.com/rtmalikian/callback-checklist, and github.com/rtmalikian/myvoice-lexicon. The dataset extracted on 25 November 2026 (week7_product_dataset.csv, dataset version 2, plus the raw API JSON snapshots) is available with this manuscript, version-stamped and SHA-256 checksummed. The dataset checksum (SHA-256) for week7_product_dataset.csv version 2 is d6cbebe78f84deb066eeaaffb5c6fc0e2f31712562b3eb7235545d971437d9d7. The dataset has no persistent identifier yet, only this version stamp and checksum. The dataset and the deposited evidence will be deposited in the paper's public repository alongside the manuscript, the planned repository github.com/rtmalikian/embedded-ai-endpoints-clinical-products, with the planned landing page at rtmalikian.github.io/embedded-ai-endpoints-clinical-products/; that repository is not yet created, so no DOI or stable URL exists yet and the deposit date is pending repo creation. Deposited with this manuscript in evidence/: the seven EVIDENCE.md files and their contents API responses; the pytest collection listings for Discharge Decoded and MyVoice Lexicon; the 19 October 2026 and 21 October 2026 agent notes; the Discharge Decoded eval rerun of 25 November 2026 with its test file and truth files; the MyVoice Lexicon test file; the FaceFlag safety module and banned-language list; the endpoint and tier matrix; the Week 6 extraction summary and dataset; the reference-verification log; and the review protocol version 1.0.</p>
+<p><strong>Ethics.</strong> This study is not human-subjects research. It used public software records only and involved no patient data. It makes no clinical recommendation to any individual reader. No medical-device classification analysis has been carried out for any product.</p>
+<p><strong>AI assistance.</strong> Drafting and editing support came from Muse, an AI assistant. Literature searching, drafting support, and editing were assisted. The author reviewed the full text, verified the counts against the GitHub API extraction of 25 November 2026, and takes full responsibility for the content.</p>
+<p><strong>Pre-submission peer review.</strong> The draft received structured multi-agent pre-submission peer review under the author's published protocol. The human author reviewed every comment and is accountable for the final text. The protocol is the Multi-Agent Peer Review System v1.0 [21].</p>
+<p><strong>Licences.</strong> The manuscript and the dataset are released under a Creative Commons Attribution 4.0 International (CC BY 4.0) licence. The licence covers the author's extraction and tabulation, not the underlying product code or GitHub content, which remain under their own licences.</p>
+<p><strong>Author contributions.</strong> The author designed the study, extracted and coded the data, and wrote the paper.</p>
+<h2>References</h2>
+<ol>
+<li>Engel KG, Heisler M, Smith DM, Robinson CH, Forman JH, Ubel PA. Patient comprehension of emergency department care and instructions: are patients aware of when they do not understand? Ann Emerg Med. 2009;53(4):454-461.e15. doi:10.1016/j.annemergmed.2008.05.016.</li>
+<li>Jack BW, Chetty VK, Anthony D, Greenwald JL, Sanchez GM, Johnson AE, et al. A reengineered hospital discharge program to decrease rehospitalization: a randomized trial. Ann Intern Med. 2009;150(3):178-187. doi:10.7326/0003-4819-150-3-200902030-00007.</li>
+<li>Burns ST, Amobi N, Chen JV, O'Brien M, Haber LA. Readability of patient discharge instructions. J Gen Intern Med. 2022;37(7):1797-1798. doi:10.1007/s11606-021-06988-y.</li>
+<li>Berkman ND, Sheridan SL, Donahue KE, Halpern DJ, Crotty K. Low health literacy and health outcomes: an updated systematic review. Ann Intern Med. 2011;155(2):97-107. doi:10.7326/0003-4819-155-2-201107190-00005.</li>
+<li>Ha Dinh TT, Bonner A, Clark R, Ramsbotham J, Hines S. The effectiveness of the teach-back method on adherence and self-management in health education for people with chronic disease: a systematic review. JBI Database System Rev Implement Rep. 2016;14(1):210-247. doi:10.11124/jbisrir-2016-2296.</li>
+<li>Griffey RT, Shin N, Jones S, Aginam N, Gross M, Kinsella Y, et al. The impact of teach-back on comprehension of discharge instructions and satisfaction among emergency patients with limited health literacy: a randomized, controlled study. J Commun Healthc. 2015;8(1):10-21. doi:10.1179/1753807615Y.0000000001.</li>
+<li>Boggan JC, Sankineni S, Dennis PA, Chen D, Wong Sledge T, Halpern D, et al. Effectiveness of synchronous postdischarge contacts on health care use and patient satisfaction: a systematic review and meta-analysis. Ann Intern Med. 2025;178(2):229-240. doi:10.7326/ANNALS-24-01140.</li>
+<li>American Medical Association. 2025 AMA Prior Authorization Physician Survey. Chicago: American Medical Association; 2025. Fielded December 2025; released 2026-05-13. Available from: https://www.ama-assn.org/practice-management/prior-authorization/ama-prior-authorization-physician-survey. Accessed 25 November 2026.</li>
+<li>Rogers LC, Bevilacqua NJ, Armstrong DG, Andros G. Digital planimetry results in more accurate wound measurements: a comparison to standard ruler measurements. J Diabetes Sci Technol. 2010;4(4):799-802. doi:10.1177/193229681000400405.</li>
+<li>Jorgensen LB, Sorensen JA, Jemec GBE, Yderstraede KB. Methods to assess area and volume of wounds: a systematic review. Int Wound J. 2016;13(4):540-553. doi:10.1111/iwj.12472.</li>
+<li>Green JR, MacDonald RL, Jiang PP, Cattiau J, Heywood R, Cave R, et al. Automatic speech recognition of disordered speech: personalized models outperforming human listeners on short phrases. In: Proceedings of Interspeech 2021. Brno: ISCA; 2021. p. 4778-4782. doi:10.21437/Interspeech.2021-1384.</li>
+<li>Barry E, Galvin R, Keogh C, Horgan F, Fahey T. Is the Timed Up and Go test a useful predictor of risk of falls in community dwelling older adults: a systematic review and meta-analysis. BMC Geriatr. 2014;14:14. doi:10.1186/1471-2318-14-14.</li>
+<li>Schoene D, Wu SMS, Mikolaizak AS, Menant JC, Smith ST, Delbaere K, et al. Discriminative ability and predictive validity of the Timed Up and Go test in identifying older people who fall: systematic review and meta-analysis. J Am Geriatr Soc. 2013;61(2):202-208. doi:10.1111/jgs.12106.</li>
+<li>Dalrymple SN, Row JH, Gazewood J. Bell palsy: rapid evidence review. Am Fam Physician. 2023;107(4):415-420. PMID: 37054419. Erratum: Am Fam Physician. 2024;109(2):105. The erratum corrects the House-Brackman scale grades V and VI on page 416 and does not affect the forehead pointer cited in this paper.</li>
+<li>Flesch R. A new readability yardstick. J Appl Psychol. 1948;32(3):221-233. doi:10.1037/h0057532.</li>
+<li>Kincaid JP, Fishburne RP Jr, Rogers RL, Chissom BS. Derivation of new readability formulas (Automated Readability Index, Fog Count and Flesch Reading Ease Formula) for Navy enlisted personnel. Research Branch Report 8-75. Millington (TN): Naval Technical Training Command; 1975.</li>
+<li>Calderon-Gomez H, Mendoza-Pitti L, Vargas-Lombardo M, Gomez-Pulido JM, Rodriguez-Puyol D, Sencion G, et al. Evaluating service-oriented and microservice architecture patterns to deploy eHealth applications in cloud computing environment. Appl Sci. 2021;11(10):4350. doi:10.3390/app11104350.</li>
+<li>Chapman M, Curcin V. A microservice architecture for the design of computer-interpretable guideline processing tools. In: 2019 18th International Conference on Smart Technologies (EUROCON). Novi Sad: IEEE; 2019. doi:10.1109/EUROCON.2019.8861830.</li>
+<li>Shen Z, Spruit M. A systematic review of open source clinical software on GitHub for improving software reuse in smart healthcare. Appl Sci. 2019;9(1):150. doi:10.3390/app9010150.</li>
+<li>Alqahtani M, Al-Barakati A, Alotaibi F, Al Shibli M, Almousa S. Impact of detailed versus generic instructions on fine-tuned language models for patient discharge instructions generation: comparative statistical analysis. JMIR Form Res. 2025;9:e80917. doi:10.2196/80917.</li>
+<li>Malikian RT. Multi-Agent Peer Review System for Clinical AI, Medical Research and Health Technology Papers, version 1.0. 5 November 2026. GitHub: https://github.com/rtmalikian/multi-agent-peer-review-system-clinical-ai-medical-research. No DOI. No publisher.</li>
+<li>Centers for Medicare and Medicaid Services. Medicare and Medicaid Programs; Patient Protection and Affordable Care Act; Advancing Interoperability and Improving Prior Authorization Processes for Medicare Advantage Organizations, Medicaid Managed Care Plans, State Medicaid Agencies, Children's Health Insurance Program (CHIP) Agencies and CHIP Managed Care Entities, Issuers of Qualified Health Plans on the Federally-Facilitated Exchanges, Merit-Based Incentive Payment System (MIPS) Eligible Clinicians, and Eligible Hospitals and Critical Access Hospitals in the Medicare Promoting Interoperability Program (CMS-0057-F). Federal Register. 2024;89(27):8758-8988. Available from: https://www.cms.gov/priorities/key-initiatives/burden-reduction/final-rules/cms-interoperability-and-prior-authorization-final-rule-cms-0057-f. Accessed 25 November 2026.</li>
+</ol>
+<h2>Appendix A. The author record</h2>
+<p>The author's full GitHub record held 256 pull requests at extraction on 25 November 2026, across 105 distinct repositories. Table A1 gives the record. A week earlier, the Week 6 extraction found 248 pull requests across 104 repositories, 78 merged, 64 closed unmerged, and 106 open (evidence/week6_extraction_summary.md; dataset week6_pr_dataset.csv version 2, 18 November 2026, SHA-256 9c491fb482c4830997d50c7d457a24d8162d6fa614ff1f225b3c61eb58951bc8). The record grew by 8 requests and 1 repository in the week between extractions. The eight products in this paper are repositories, not pull requests, and do not appear in the pull-request count at all.</p>
+<p><strong>Table A1.</strong> The record at extraction, 25 November 2026. The merged-among-closed rows are the like-for-like comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Author pull requests, all time</td>
+<td>256</td>
+</tr>
+<tr>
+<td>Distinct repositories touched</td>
+<td>105</td>
+</tr>
+<tr>
+<td>Merged</td>
+<td>84 (32.8% of all requests)</td>
+</tr>
+<tr>
+<td>Closed unmerged</td>
+<td>68</td>
+</tr>
+<tr>
+<td>Open</td>
+<td>104</td>
+</tr>
+<tr>
+<td>Merged among closed requests</td>
+<td>84 of 152 (55.3%)</td>
+</tr>
+<tr>
+<td>Product repositories in this study</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Products as a share of repositories touched</td>
+<td>8 of 105 (7.6%)</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix B. Per-product endpoint and tier matrix</h2>
+<p>Table B1 is built from the eight decoded live READMEs (evidence/endpoint_tier_matrix.csv). It is also carried in the dataset version 2 as endpoint and tier columns.</p>
+<p><strong>Table B1.</strong> Gateway endpoints and tiers per product.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Chat</th>
+<th>Embed.</th>
+<th>Models</th>
+<th>Speech</th>
+<th>Transcr.</th>
+<th>Dual tier</th>
+<th>Local</th>
+<th>Stub</th>
+<th>Upstream</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discharge Decoded</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Prior-Auth Co-Pilot</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>WoundDelta</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>PillTray</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Pose-Not-Pixels</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>FaceFlag</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Callback Checklist</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>MyVoice Lexicon</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p>For MyVoice Lexicon the local backend covers the chat and embedding slots only; its audio endpoints are stub-only in v0.1.0. Pose-Not-Pixels endpoints are stated in prose in its README rather than in an endpoint table.</p>
+<h2>Appendix C. Operator requirements</h2>
+<p>Table C1 states, per product, what running it takes. Install steps are as stated in each README Quickstart. No README states RAM, disk, GPU or CPU figures, expected latency for the local model, or a running cost, so those cells say so rather than guessing. No README states a support path or a failure path when the operator has no developer.</p>
+<p><strong>Table C1.</strong> Operator requirements per product, from the live READMEs.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Skill needed</th>
+<th>Install steps and time</th>
+<th>Hardware (minimum and recommended)</th>
+<th>Running cost</th>
+<th>If it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discharge Decoded</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, copy .env.example to .env, docker compose up --build; or venv, pip install, uvicorn on port 8000. Local model needs a Docker Compose profile plus an Ollama pull of llama3.1:8b and an AI_BACKEND change in .env. Install time not stated</td>
+<td>Not stated; no local-model hardware tested, and no RAM, disk, GPU, CPU, or latency figure is stated</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>Prior-Auth Co-Pilot</td>
+<td>Developer: git, Docker, Postgres, Redis, JWT and API-key auth, RBAC roles</td>
+<td>git clone, copy .env.example to .env, docker compose up --build (app plus Postgres plus Redis); or venv, pip install, uvicorn with sqlite persistence in open demo mode. AUTH_REQUIRED=1 enforces auth. Frontend needs an npm typecheck. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>WoundDelta</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, copy .env.example to .env, docker compose up --build; or venv, pip install, uvicorn on port 8000. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>PillTray</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, copy .env.example to .env, docker compose up --build; or venv, pip install, uvicorn on port 8000. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>Pose-Not-Pixels</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, docker compose up --build; or pip install, AI_BACKEND=stub uvicorn on port 8000. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>FaceFlag</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, copy .env.example to .env, docker compose up --build; or venv, pip install, uvicorn on port 8000. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>Callback Checklist</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, pip install, uvicorn on port 8000; or docker compose up. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+<tr>
+<td>MyVoice Lexicon</td>
+<td>Developer: git, Docker, environment files</td>
+<td>git clone, copy .env.example to .env, docker compose up --build; or venv, pip install, uvicorn on port 8000. Install time not stated</td>
+<td>Not stated; no local-model hardware tested</td>
+<td>Not stated; upstream calls are billed by the provider</td>
+<td>No support path stated; the operator is expected to read code</td>
+</tr>
+</tbody>
+</table>
+<h2>Appendix D. FaceFlag banned language and escalation rules</h2>
+<p>Table D1 lists the 22 banned phrases in FaceFlag (evidence/faceflag_banned_language.txt; source file app/safety.py, BANNED_PHRASES, lines 24 to 46; matching is case-insensitive substring). The lint is enforced by tests/test_faceflag.py (test_no_banned_language_in_any_output, lines 115 to 117, parametrised over 5 cases; test_banned_scan_catches_verdict_language, lines 135 to 137). Deliberately not banned, and required as honest language: "does not diagnose", "does not prove a stroke", "can still miss a stroke". Required fragments in every output (REQUIRED_FRAGMENTS, safety.py lines 49 to 55): "does not diagnose"; "sensitivity and specificity of this pipeline are unknown"; "can still miss a stroke"; "does not prove a stroke"; "seek emergency care now".</p>
+<p><strong>Table D1.</strong> The 22 banned phrases, in file order.</p>
+<table>
+<thead>
+<tr>
+<th>No.</th>
+<th>Banned phrase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ruled out</td>
+</tr>
+<tr>
+<td>2</td>
+<td>rule out a stroke</td>
+</tr>
+<tr>
+<td>3</td>
+<td>you do not have a stroke</td>
+</tr>
+<tr>
+<td>4</td>
+<td>you do not have bell</td>
+</tr>
+<tr>
+<td>5</td>
+<td>you have a stroke</td>
+</tr>
+<tr>
+<td>6</td>
+<td>you have bell's palsy</td>
+</tr>
+<tr>
+<td>7</td>
+<td>you have bells palsy</td>
+</tr>
+<tr>
+<td>8</td>
+<td>just bell's palsy</td>
+</tr>
+<tr>
+<td>9</td>
+<td>just bells palsy</td>
+</tr>
+<tr>
+<td>10</td>
+<td>all clear</td>
+</tr>
+<tr>
+<td>11</td>
+<td>you are safe</td>
+</tr>
+<tr>
+<td>12</td>
+<td>safe to wait</td>
+</tr>
+<tr>
+<td>13</td>
+<td>not a stroke</td>
+</tr>
+<tr>
+<td>14</td>
+<td>no stroke</td>
+</tr>
+<tr>
+<td>15</td>
+<td>confirmed stroke</td>
+</tr>
+<tr>
+<td>16</td>
+<td>confirmed bell</td>
+</tr>
+<tr>
+<td>17</td>
+<td>diagnosed with</td>
+</tr>
+<tr>
+<td>18</td>
+<td>you are having a stroke</td>
+</tr>
+<tr>
+<td>19</td>
+<td>definitely a stroke</td>
+</tr>
+<tr>
+<td>20</td>
+<td>definitely bell</td>
+</tr>
+<tr>
+<td>21</td>
+<td>be-fast checked</td>
+</tr>
+<tr>
+<td>22</td>
+<td>befast checked</td>
+</tr>
+</tbody>
+</table>
+<p>Two escalation rules from the FaceFlag README, omitted from the first version of this paper: bilateral weakness goes to indeterminate, because left and right ratios cannot describe bilateral disease, and bilateral causes break the ratio logic; and quality gates fail to escalation, never to reassurance, so a bad capture is reported as "could not be measured reliably", with emergency guidance, not as a low-quality guess. Indeterminate always escalates.</p>
+  </article>
+  <details>
+    <summary><strong>Read as PDF (embedded viewer)</strong></summary>
+    <iframe src="week7-embedded-ai-endpoints.pdf" title="Embedded PDF of the article" style="width:100%;height:90vh;border:1px solid #d0d7de;border-radius:6px;"></iframe>
+  </details>
+</main>
+<aside>
+  <div class="box dl">
+    <h3>Download</h3>
+    <a href="week7-embedded-ai-endpoints.pdf">⬇ PDF — full text</a>
+    <a class="alt" href="week7-embedded-ai-endpoints.md">Markdown — source text</a>
+    <a class="alt" href="week7_product_dataset.csv">CSV — week7_product_dataset.csv</a>
+    <a class="alt" href="make_figures.py">Python — make_figures.py</a>
+  </div>
+  <div class="box">
+    <h3>Cite this article</h3>
+    <p class="cite" id="cit">Malikian RT. Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series. 2026. Preprint. Zenodo. Version DOI: 10.5281/zenodo.25577801. All-versions DOI: 10.5281/zenodo.25577800.</p>
+    <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('cit').innerText)">Copy citation</button>
+    <h3 style="margin-top:16px;">BibTeX</h3>
+    <pre id="bib">@misc{malikian2026embeddedgateway,
+  author       = {Malikian, Raphael},
+  title        = {Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series},
+  year         = {2026},
+  publisher    = {Zenodo},
+  version      = {1},
+  doi          = {10.5281/zenodo.25577801},
+  url          = {https://doi.org/10.5281/zenodo.25577801}
+}</pre>
+    <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bib').innerText)">Copy BibTeX</button>
+    <h3 style="margin-top:16px;">RIS</h3>
+    <pre id="ris">TY  - GEN
+AU  - Malikian, Raphael
+TI  - Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series
+PY  - 2026
+PB  - Zenodo
+DO  - 10.5281/zenodo.25577801
+UR  - https://doi.org/10.5281/zenodo.25577801
+ER  -</pre>
+    <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('ris').innerText)">Copy RIS</button>
+  </div>
+  <div class="box">
+    <h3>Keywords</h3>
+    <p>clinical AI · embedded AI gateway · OpenAI-compatible endpoints · open-source software · discharge instructions · teach-back · health literacy · proof of concept</p>
+  </div>
+  <div class="box">
+    <h3>Article information</h3>
+    <p><strong>Peer review:</strong> passed the author's multi-agent pre-submission peer review (Gates 0–6; no Blocker or Major open) and number-provenance validation before deposit. This is internal pre-submission review, not journal peer review.</p>
+    <p><strong>Version history:</strong> v1 (23 December 2026): first version.</p>
+    <p><strong>Funding:</strong> none. <strong>Conflicts of interest:</strong> builder of the eight products analysed, disclosed in the paper; no other conflicts and no industry affiliations.</p>
+  </div>
+  <div class="box">
+    <h3>Links</h3>
+    <p><a href="https://zenodo.org/records/25577801">Zenodo record</a><br>
+    <a href="https://github.com/rtmalikian/embedded-ai-endpoints-clinical-products">GitHub repository — data, code, figures</a><br>
+    <a href="https://github.com/rtmalikian">Author on GitHub</a> · <a href="https://x.com/rtmalikian">X</a></p>
+  </div>
+</aside>
+</div>
+<footer>© 2026 Raphael Malikian. Licensed CC BY 4.0. This page is the article's landing page; the version of record is the Zenodo deposit linked above.</footer>
+</body>
+</html>

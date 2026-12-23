@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series"
+type: dataset
+authors:
+  - family-names: "Malikian"
+    given-names: "Raphael T."
+    email: "rtmalikian@gmail.com"
+    orcid: "https://orcid.org/0009-0008-4326-4205"
+    affiliation: "Independent researcher, Palmdale, CA, USA"
+version: "1.0"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25577801"
+url: "https://rtmalikian.github.io/embedded-ai-endpoints-clinical-products/"
+repository-code: "https://github.com/rtmalikian/embedded-ai-endpoints-clinical-products"
+license: CC-BY-4.0
+keywords:
+  - clinical AI
+  - embedded AI gateway
+  - OpenAI-compatible endpoints
+  - open-source software
+  - discharge instructions
+  - teach-back
+  - health literacy
+  - proof of concept
+preferred-citation:
+  type: generic
+  authors:
+    - family-names: "Malikian"
+      given-names: "Raphael T."
+      orcid: "https://orcid.org/0009-0008-4326-4205"
+  title: "Eight clinical AI products on one embedded gateway: a descriptive build record from a twelve-day open-source series"
+  year: 2026
+  publisher: "Zenodo"
+  doi: "10.5281/zenodo.25577801"
+  url: "https://doi.org/10.5281/zenodo.25577801"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25577801"
+    description: "Version DOI (v1, 23 December 2026)"
+  - type: doi
+    value: "10.5281/zenodo.25577800"
+    description: "All-versions (concept) DOI"
